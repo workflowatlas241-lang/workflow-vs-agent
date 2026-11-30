@@ -1,0 +1,60 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "embed_model": "nomic-embed-text",
+  "top_k": 3,
+  "max_refinements": 2,
+  "seeds": 3,
+  "dataset_sha256_16": "7b10cefd49c1d549",
+  "generated_at": "2026-12-01T01:03:00",
+  "corpus": [
+    {
+      "id": "refund_policy",
+      "text": "Refund policy: Refunds are accepted within 30 days of delivery if the item is unused."
+    },
+    {
+      "id": "cancellation_policy",
+      "text": "Cancellation policy: Subscriptions can be cancelled anytime, effective at the next billing cycle."
+    },
+    {
+      "id": "shipping_policy",
+      "text": "Shipping policy: Free shipping on orders over $50. Standard shipping takes 3 to 5 business days."
+    },
+    {
+      "id": "warranty_policy",
+      "text": "Warranty: All products include a one year warranty against manufacturing defects."
+    },
+    {
+      "id": "order_INV-1001",
+      "text": "Order INV-1001: office chair, status delivered, delivered 12 days ago."
+    },
+    {
+      "id": "order_INV-1002",
+      "text": "Order INV-1002: monitor, status delivered, delivered 45 days ago."
+    },
+    {
+      "id": "order_ORD-2002",
+      "text": "Order ORD-2002: keyboard, status shipped, estimated arrival in 3 days."
+    },
+    {
+      "id": "order_ORD-2003",
+      "text": "Order ORD-2003: desk lamp, status delivered, delivered 5 days ago."
+    },
+    {
+      "id": "payments_C-42",
+      "text": "Account C-42 payments: Oct 5 charge declined, Oct 6 charged $49, Oct 6 charged $49 again (duplicate)."
+    }
+  ],
+  "summary": {
+    "runs": 36,
+    "success": 27,
+    "facts_only": 0,
+    "wrong": 9,
+    "correct_answer_rate_pct": 75.0,
+    "stopped_early_rate_pct": 100.0,
+    "avg_rounds": 1,
+    "avg_model_calls": 2,
+    "avg_input_tokens": 389.2,
+    "avg_output_tokens": 50.3,
+    "median_latency_sec": 2.12
+  }
+}

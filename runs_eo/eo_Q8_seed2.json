@@ -1,0 +1,38 @@
+{
+  "answer": "Your package ORD-2002 is currently shipped and is expected to arrive in 3 days.",
+  "rounds": 1,
+  "stopped_early": true,
+  "evals": [
+    {
+      "round": 0,
+      "raw": "{\"pass\": true, \"feedback\": \"\"}",
+      "passed": true,
+      "feedback": ""
+    }
+  ],
+  "model_calls": 2,
+  "input_tokens": 372,
+  "output_tokens": 33,
+  "latency_sec": 1.8102025985717773,
+  "retrieved": [
+    "order_ORD-2002",
+    "order_ORD-2003",
+    "order_INV-1002"
+  ],
+  "transcript": [
+    {
+      "round": 0,
+      "role": "assistant",
+      "content": "Your package ORD-2002 is currently shipped and is expected to arrive in 3 days."
+    },
+    {
+      "role": "eval",
+      "content": "[{\"round\": 0, \"raw\": \"{\\\"pass\\\": true, \\\"feedback\\\": \\\"\\\"}\", \"passed\": true, \"feedback\": \"\"}]"
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q8",
+  "question": "Track my package ORD-2002 please",
+  "outcome": "success",
+  "wall_sec": 1.81
+}

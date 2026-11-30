@@ -1,0 +1,38 @@
+{
+  "answer": "Your order ORD-2002 is shipped and estimated to arrive in 3 days.",
+  "rounds": 1,
+  "stopped_early": true,
+  "evals": [
+    {
+      "round": 0,
+      "raw": "{\"pass\": true, \"feedback\": \"\"}",
+      "passed": true,
+      "feedback": ""
+    }
+  ],
+  "model_calls": 2,
+  "input_tokens": 370,
+  "output_tokens": 31,
+  "latency_sec": 1.7449226379394531,
+  "retrieved": [
+    "order_ORD-2002",
+    "order_ORD-2003",
+    "order_INV-1002"
+  ],
+  "transcript": [
+    {
+      "round": 0,
+      "role": "assistant",
+      "content": "Your order ORD-2002 is shipped and estimated to arrive in 3 days."
+    },
+    {
+      "role": "eval",
+      "content": "[{\"round\": 0, \"raw\": \"{\\\"pass\\\": true, \\\"feedback\\\": \\\"\\\"}\", \"passed\": true, \"feedback\": \"\"}]"
+    }
+  ],
+  "seed": 1,
+  "question_id": "Q3",
+  "question": "Where is my order ORD-2002?",
+  "outcome": "success",
+  "wall_sec": 1.85
+}

@@ -1,0 +1,41 @@
+{
+  "answer": "The issue with your billing on account C-42 appears to be a duplicate charge of $49 on October 6th. This seems to be an error in processing and should be addressed by the billing team. Please contact our support for further assistance with resolving this discrepancy.",
+  "rounds": 1,
+  "stopped_early": true,
+  "evals": [
+    {
+      "round": 0,
+      "raw": "{\"pass\": true, \"feedback\": \"\"}",
+      "passed": true,
+      "feedback": ""
+    }
+  ],
+  "model_calls": 2,
+  "input_tokens": 427,
+  "output_tokens": 68,
+  "latency_sec": 2.5454092025756836,
+  "retrieved": [
+    "payments_C-42",
+    "cancellation_policy",
+    "order_INV-1002"
+  ],
+  "transcript": [
+    {
+      "round": 0,
+      "role": "assistant",
+      "content": "The issue with your billing on account C-42 appears to be a duplicate charge of $49 on October 6th. This seems to be an error in processing and should be addressed by the billing team. Please contact our support for further assistance with resolving this discrepancy."
+    },
+    {
+      "role": "eval",
+      "content": "[{\"round\": 0, \"raw\": \"{\\\"pass\\\": true, \\\"feedback\\\": \\\"\\\"}\", \"passed\": true, \"feedback\": \"\"}]"
+    }
+  ],
+  "seed": 3,
+  "question_id": "Q11",
+  "question": "Something looks wrong with my billing on account C-42, can you check?",
+  "outcome": "wrong",
+  "missing_facts": [
+    "declined"
+  ],
+  "wall_sec": 2.55
+}

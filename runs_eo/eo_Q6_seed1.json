@@ -1,0 +1,38 @@
+{
+  "answer": "Refund policy: Refunds are accepted within 30 days of delivery if the item is unused.",
+  "rounds": 1,
+  "stopped_early": true,
+  "evals": [
+    {
+      "round": 0,
+      "raw": "{\"pass\": true, \"feedback\": \"\"}",
+      "passed": true,
+      "feedback": ""
+    }
+  ],
+  "model_calls": 2,
+  "input_tokens": 336,
+  "output_tokens": 33,
+  "latency_sec": 1.7847189903259277,
+  "retrieved": [
+    "refund_policy",
+    "cancellation_policy",
+    "shipping_policy"
+  ],
+  "transcript": [
+    {
+      "round": 0,
+      "role": "assistant",
+      "content": "Refund policy: Refunds are accepted within 30 days of delivery if the item is unused."
+    },
+    {
+      "role": "eval",
+      "content": "[{\"round\": 0, \"raw\": \"{\\\"pass\\\": true, \\\"feedback\\\": \\\"\\\"}\", \"passed\": true, \"feedback\": \"\"}]"
+    }
+  ],
+  "seed": 1,
+  "question_id": "Q6",
+  "question": "What is your refund policy?",
+  "outcome": "success",
+  "wall_sec": 1.87
+}

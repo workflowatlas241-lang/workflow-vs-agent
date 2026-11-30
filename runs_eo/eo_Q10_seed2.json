@@ -1,0 +1,41 @@
+{
+  "answer": "The invoice for C-42 shows two charges of $49 each, which appear to be duplicates. This suggests that there might have been an error in processing your order or a technical issue with the payment system. Please contact our support team to resolve this matter and ensure you are not charged twice for the same item.",
+  "rounds": 1,
+  "stopped_early": true,
+  "evals": [
+    {
+      "round": 0,
+      "raw": "{\"pass\": true, \"feedback\": \"\"}",
+      "passed": true,
+      "feedback": ""
+    }
+  ],
+  "model_calls": 2,
+  "input_tokens": 444,
+  "output_tokens": 77,
+  "latency_sec": 2.8111674785614014,
+  "retrieved": [
+    "payments_C-42",
+    "order_INV-1002",
+    "shipping_policy"
+  ],
+  "transcript": [
+    {
+      "round": 0,
+      "role": "assistant",
+      "content": "The invoice for C-42 shows two charges of $49 each, which appear to be duplicates. This suggests that there might have been an error in processing your order or a technical issue with the payment system. Please contact our support team to resolve this matter and ensure you are not charged twice for the same item."
+    },
+    {
+      "role": "eval",
+      "content": "[{\"round\": 0, \"raw\": \"{\\\"pass\\\": true, \\\"feedback\\\": \\\"\\\"}\", \"passed\": true, \"feedback\": \"\"}]"
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q10",
+  "question": "My invoice for C-42 shows two charges but I only ordered once",
+  "outcome": "wrong",
+  "missing_facts": [
+    "declined"
+  ],
+  "wall_sec": 2.81
+}

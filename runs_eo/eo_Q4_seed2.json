@@ -1,0 +1,38 @@
+{
+  "answer": "Yes, your order ORD-2003 has been delivered. It was delivered 5 days ago.",
+  "rounds": 1,
+  "stopped_early": true,
+  "evals": [
+    {
+      "round": 0,
+      "raw": "{\"pass\": true, \"feedback\": \"\"}",
+      "passed": true,
+      "feedback": ""
+    }
+  ],
+  "model_calls": 2,
+  "input_tokens": 375,
+  "output_tokens": 34,
+  "latency_sec": 1.8198318481445312,
+  "retrieved": [
+    "order_ORD-2003",
+    "order_ORD-2002",
+    "order_INV-1002"
+  ],
+  "transcript": [
+    {
+      "round": 0,
+      "role": "assistant",
+      "content": "Yes, your order ORD-2003 has been delivered. It was delivered 5 days ago."
+    },
+    {
+      "role": "eval",
+      "content": "[{\"round\": 0, \"raw\": \"{\\\"pass\\\": true, \\\"feedback\\\": \\\"\\\"}\", \"passed\": true, \"feedback\": \"\"}]"
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q4",
+  "question": "Has my order ORD-2003 been delivered?",
+  "outcome": "success",
+  "wall_sec": 1.82
+}

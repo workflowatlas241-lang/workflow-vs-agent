@@ -1,0 +1,38 @@
+{
+  "answer": "No, you cannot get a refund for order INV-1002 because it has already been delivered 45 days ago, which exceeds the 30-day refund policy.",
+  "rounds": 1,
+  "stopped_early": true,
+  "evals": [
+    {
+      "round": 0,
+      "raw": "{\"pass\": true, \"feedback\": \"\"}",
+      "passed": true,
+      "feedback": ""
+    }
+  ],
+  "model_calls": 2,
+  "input_tokens": 390,
+  "output_tokens": 49,
+  "latency_sec": 2.183980703353882,
+  "retrieved": [
+    "refund_policy",
+    "order_INV-1002",
+    "order_INV-1001"
+  ],
+  "transcript": [
+    {
+      "round": 0,
+      "role": "assistant",
+      "content": "No, you cannot get a refund for order INV-1002 because it has already been delivered 45 days ago, which exceeds the 30-day refund policy."
+    },
+    {
+      "role": "eval",
+      "content": "[{\"round\": 0, \"raw\": \"{\\\"pass\\\": true, \\\"feedback\\\": \\\"\\\"}\", \"passed\": true, \"feedback\": \"\"}]"
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q2",
+  "question": "Can I still get a refund for order INV-1002?",
+  "outcome": "success",
+  "wall_sec": 2.19
+}

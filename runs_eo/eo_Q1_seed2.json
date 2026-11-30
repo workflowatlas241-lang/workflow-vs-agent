@@ -1,0 +1,41 @@
+{
+  "answer": "Yes, you can still get a refund for order INV-1001 because it was delivered within the 30-day window and is unused.",
+  "rounds": 1,
+  "stopped_early": true,
+  "evals": [
+    {
+      "round": 0,
+      "raw": "{\"pass\": true, \"feedback\": \"\"}",
+      "passed": true,
+      "feedback": ""
+    }
+  ],
+  "model_calls": 2,
+  "input_tokens": 384,
+  "output_tokens": 43,
+  "latency_sec": 2.0540788173675537,
+  "retrieved": [
+    "refund_policy",
+    "order_INV-1001",
+    "order_INV-1002"
+  ],
+  "transcript": [
+    {
+      "round": 0,
+      "role": "assistant",
+      "content": "Yes, you can still get a refund for order INV-1001 because it was delivered within the 30-day window and is unused."
+    },
+    {
+      "role": "eval",
+      "content": "[{\"round\": 0, \"raw\": \"{\\\"pass\\\": true, \\\"feedback\\\": \\\"\\\"}\", \"passed\": true, \"feedback\": \"\"}]"
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q1",
+  "question": "Can I still get a refund for order INV-1001?",
+  "outcome": "wrong",
+  "missing_facts": [
+    "12"
+  ],
+  "wall_sec": 2.06
+}

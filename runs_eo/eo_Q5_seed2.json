@@ -1,0 +1,38 @@
+{
+  "answer": "To cancel your subscription, you can do so anytime, and it will be effective at the next billing cycle. Please note that this action is irreversible once taken.",
+  "rounds": 1,
+  "stopped_early": true,
+  "evals": [
+    {
+      "round": 0,
+      "raw": "{\"pass\": true, \"feedback\": \"\"}",
+      "passed": true,
+      "feedback": ""
+    }
+  ],
+  "model_calls": 2,
+  "input_tokens": 376,
+  "output_tokens": 44,
+  "latency_sec": 1.9928295612335205,
+  "retrieved": [
+    "cancellation_policy",
+    "refund_policy",
+    "payments_C-42"
+  ],
+  "transcript": [
+    {
+      "round": 0,
+      "role": "assistant",
+      "content": "To cancel your subscription, you can do so anytime, and it will be effective at the next billing cycle. Please note that this action is irreversible once taken."
+    },
+    {
+      "role": "eval",
+      "content": "[{\"round\": 0, \"raw\": \"{\\\"pass\\\": true, \\\"feedback\\\": \\\"\\\"}\", \"passed\": true, \"feedback\": \"\"}]"
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q5",
+  "question": "How do I cancel my subscription?",
+  "outcome": "success",
+  "wall_sec": 2.0
+}

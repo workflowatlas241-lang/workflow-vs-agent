@@ -1,0 +1,38 @@
+{
+  "answer": "You were charged twice in October for your account C-42 because there was a duplicate charge on Oct 6. The first charge was declined, and then it was attempted again and successful.",
+  "rounds": 1,
+  "stopped_early": true,
+  "evals": [
+    {
+      "round": 0,
+      "raw": "{\"pass\": true, \"feedback\": \"\"}",
+      "passed": true,
+      "feedback": ""
+    }
+  ],
+  "model_calls": 2,
+  "input_tokens": 400,
+  "output_tokens": 51,
+  "latency_sec": 2.211042642593384,
+  "retrieved": [
+    "payments_C-42",
+    "cancellation_policy",
+    "refund_policy"
+  ],
+  "transcript": [
+    {
+      "round": 0,
+      "role": "assistant",
+      "content": "You were charged twice in October for your account C-42 because there was a duplicate charge on Oct 6. The first charge was declined, and then it was attempted again and successful."
+    },
+    {
+      "role": "eval",
+      "content": "[{\"round\": 0, \"raw\": \"{\\\"pass\\\": true, \\\"feedback\\\": \\\"\\\"}\", \"passed\": true, \"feedback\": \"\"}]"
+    }
+  ],
+  "seed": 3,
+  "question_id": "Q9",
+  "question": "I was charged twice in October for my account C-42, why?",
+  "outcome": "success",
+  "wall_sec": 2.21
+}

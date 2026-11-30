@@ -1,0 +1,38 @@
+{
+  "answer": "The recent charges on your account C-42 are as follows:\n- Oct 5: Charge declined\n- Oct 6: Charged $49 (duplicate charge)\nPlease review these transactions and contact us if you have any questions or need further assistance.",
+  "rounds": 1,
+  "stopped_early": true,
+  "evals": [
+    {
+      "round": 0,
+      "raw": "{\"pass\": true, \"feedback\": \"\"}",
+      "passed": true,
+      "feedback": ""
+    }
+  ],
+  "model_calls": 2,
+  "input_tokens": 416,
+  "output_tokens": 65,
+  "latency_sec": 2.513338327407837,
+  "retrieved": [
+    "payments_C-42",
+    "order_INV-1002",
+    "cancellation_policy"
+  ],
+  "transcript": [
+    {
+      "round": 0,
+      "role": "assistant",
+      "content": "The recent charges on your account C-42 are as follows:\n- Oct 5: Charge declined\n- Oct 6: Charged $49 (duplicate charge)\nPlease review these transactions and contact us if you have any questions or need further assistance."
+    },
+    {
+      "role": "eval",
+      "content": "[{\"round\": 0, \"raw\": \"{\\\"pass\\\": true, \\\"feedback\\\": \\\"\\\"}\", \"passed\": true, \"feedback\": \"\"}]"
+    }
+  ],
+  "seed": 1,
+  "question_id": "Q12",
+  "question": "Look into the recent charges on my account C-42",
+  "outcome": "success",
+  "wall_sec": 2.61
+}
