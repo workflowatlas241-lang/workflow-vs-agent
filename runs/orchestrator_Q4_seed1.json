@@ -1,0 +1,57 @@
+{
+  "answer": "Yes, your order ORD-2003 has been delivered. It was delivered 5 days ago.",
+  "plan": [
+    "get_order"
+  ],
+  "plan_raw": "{\"tools\": [\"get_order\"]}",
+  "model_calls": 2,
+  "input_tokens": 210,
+  "output_tokens": 31,
+  "latency_sec": 0.8753666877746582,
+  "tool_results": [
+    {
+      "tool": "get_order",
+      "args": {
+        "order_id": "ORD-2003"
+      },
+      "result": "{\"item\": \"desk lamp\", \"status\": \"delivered\", \"delivered_days_ago\": 5}"
+    }
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support planner. Given the customer message, decide which tools are needed to answer it.\nAvailable tools: get_order (needs an order id like INV-1001 or ORD-2002 from the message), get_refund_policy (no args), get_cancellation_policy (no args), get_payments (needs a customer id like C-42 from the message).\nCall only the tools actually needed to answer. Respond ONLY with JSON like {\"tools\": [\"get_refund_policy\"]}."
+    },
+    {
+      "role": "user",
+      "content": "Has my order ORD-2003 been delivered?"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"tools\": [\"get_order\"]}"
+    },
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the provided tool results. If a fact is unknown, say so."
+    },
+    {
+      "role": "user",
+      "content": "Has my order ORD-2003 been delivered?"
+    },
+    {
+      "role": "user",
+      "content": "Tool results:\n[get_order -> {\"item\": \"desk lamp\", \"status\": \"delivered\", \"delivered_days_ago\": 5}]"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, your order ORD-2003 has been delivered. It was delivered 5 days ago."
+    }
+  ],
+  "seed": 1,
+  "question_id": "Q4",
+  "design": "orchestrator",
+  "question": "Has my order ORD-2003 been delivered?",
+  "kind": "known",
+  "outcome": "success",
+  "wall_sec": 0.88
+}

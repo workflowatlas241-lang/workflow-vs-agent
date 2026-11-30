@@ -1,0 +1,58 @@
+{
+  "answer": "Refunds are accepted within 30 days of delivery if the item is unused.",
+  "model_calls": 1,
+  "input_tokens": 129,
+  "output_tokens": 18,
+  "latency_sec": 0.8978710174560547,
+  "tool_results": [
+    {
+      "tool": "get_order",
+      "args": {
+        "order_id": "UNKNOWN"
+      },
+      "result": "{\"error\": \"no order UNKNOWN\"}"
+    },
+    {
+      "tool": "get_refund_policy",
+      "args": {},
+      "result": "Refunds are accepted within 30 days of delivery if the item is unused."
+    },
+    {
+      "tool": "get_cancellation_policy",
+      "args": {},
+      "result": "Subscriptions can be cancelled anytime, effective at the next billing cycle."
+    },
+    {
+      "tool": "get_payments",
+      "args": {
+        "customer_id": "UNKNOWN"
+      },
+      "result": "{\"error\": \"no customer UNKNOWN\"}"
+    }
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the provided tool results. Ignore any result that is not relevant to the question. If a fact is unknown, say so."
+    },
+    {
+      "role": "user",
+      "content": "What is your refund policy?"
+    },
+    {
+      "role": "user",
+      "content": "Tool results:\n[get_order -> {\"error\": \"no order UNKNOWN\"}]\n[get_refund_policy -> Refunds are accepted within 30 days of delivery if the item is unused.]\n[get_cancellation_policy -> Subscriptions can be cancelled anytime, effective at the next billing cycle.]\n[get_payments -> {\"error\": \"no customer UNKNOWN\"}]"
+    },
+    {
+      "role": "assistant",
+      "content": "Refunds are accepted within 30 days of delivery if the item is unused."
+    }
+  ],
+  "seed": 3,
+  "question_id": "Q6",
+  "design": "parallel",
+  "question": "What is your refund policy?",
+  "kind": "known",
+  "outcome": "success",
+  "wall_sec": 0.9
+}

@@ -1,0 +1,55 @@
+{
+  "answer": "Refunds are accepted within 30 days of delivery if the item is unused.",
+  "plan": [
+    "get_refund_policy"
+  ],
+  "plan_raw": "{\"tools\": [\"get_refund_policy\"]}",
+  "model_calls": 2,
+  "input_tokens": 193,
+  "output_tokens": 28,
+  "latency_sec": 1.6270008087158203,
+  "tool_results": [
+    {
+      "tool": "get_refund_policy",
+      "args": {},
+      "result": "Refunds are accepted within 30 days of delivery if the item is unused."
+    }
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support planner. Given the customer message, decide which tools are needed to answer it.\nAvailable tools: get_order (needs an order id like INV-1001 or ORD-2002 from the message), get_refund_policy (no args), get_cancellation_policy (no args), get_payments (needs a customer id like C-42 from the message).\nCall only the tools actually needed to answer. Respond ONLY with JSON like {\"tools\": [\"get_refund_policy\"]}."
+    },
+    {
+      "role": "user",
+      "content": "What is your refund policy?"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"tools\": [\"get_refund_policy\"]}"
+    },
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the provided tool results. If a fact is unknown, say so."
+    },
+    {
+      "role": "user",
+      "content": "What is your refund policy?"
+    },
+    {
+      "role": "user",
+      "content": "Tool results:\n[get_refund_policy -> Refunds are accepted within 30 days of delivery if the item is unused.]"
+    },
+    {
+      "role": "assistant",
+      "content": "Refunds are accepted within 30 days of delivery if the item is unused."
+    }
+  ],
+  "seed": 3,
+  "question_id": "Q6",
+  "design": "orchestrator",
+  "question": "What is your refund policy?",
+  "kind": "known",
+  "outcome": "success",
+  "wall_sec": 1.63
+}

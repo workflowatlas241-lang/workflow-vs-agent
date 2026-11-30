@@ -1,0 +1,55 @@
+{
+  "answer": "To cancel your subscription, you can do so at any time, and it will take effect at the beginning of the next billing cycle.",
+  "plan": [
+    "get_cancellation_policy"
+  ],
+  "plan_raw": "{\"tools\": [\"get_cancellation_policy\"]}",
+  "model_calls": 2,
+  "input_tokens": 192,
+  "output_tokens": 38,
+  "latency_sec": 0.989997386932373,
+  "tool_results": [
+    {
+      "tool": "get_cancellation_policy",
+      "args": {},
+      "result": "Subscriptions can be cancelled anytime, effective at the next billing cycle."
+    }
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support planner. Given the customer message, decide which tools are needed to answer it.\nAvailable tools: get_order (needs an order id like INV-1001 or ORD-2002 from the message), get_refund_policy (no args), get_cancellation_policy (no args), get_payments (needs a customer id like C-42 from the message).\nCall only the tools actually needed to answer. Respond ONLY with JSON like {\"tools\": [\"get_refund_policy\"]}."
+    },
+    {
+      "role": "user",
+      "content": "How do I cancel my subscription?"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"tools\": [\"get_cancellation_policy\"]}"
+    },
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the provided tool results. If a fact is unknown, say so."
+    },
+    {
+      "role": "user",
+      "content": "How do I cancel my subscription?"
+    },
+    {
+      "role": "user",
+      "content": "Tool results:\n[get_cancellation_policy -> Subscriptions can be cancelled anytime, effective at the next billing cycle.]"
+    },
+    {
+      "role": "assistant",
+      "content": "To cancel your subscription, you can do so at any time, and it will take effect at the beginning of the next billing cycle."
+    }
+  ],
+  "seed": 1,
+  "question_id": "Q5",
+  "design": "orchestrator",
+  "question": "How do I cancel my subscription?",
+  "kind": "known",
+  "outcome": "success",
+  "wall_sec": 0.99
+}

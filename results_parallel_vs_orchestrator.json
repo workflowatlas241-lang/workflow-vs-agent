@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "seeds": 3,
+  "dataset_sha256_16": "7b10cefd49c1d549",
+  "generated_at": "2026-11-30T17:55:28",
+  "summary": {
+    "parallel": {
+      "runs": 36,
+      "success": 30,
+      "facts_only": 0,
+      "wrong": 6,
+      "correct_answer_rate_pct": 83.3,
+      "facts_retrieved_rate_pct": 83.3,
+      "avg_model_calls": 1,
+      "avg_input_tokens": 161.7,
+      "avg_output_tokens": 53.4,
+      "median_latency_sec": 1.05
+    },
+    "orchestrator": {
+      "runs": 36,
+      "success": 33,
+      "facts_only": 0,
+      "wrong": 3,
+      "correct_answer_rate_pct": 91.7,
+      "facts_retrieved_rate_pct": 91.7,
+      "avg_model_calls": 2,
+      "avg_input_tokens": 225.6,
+      "avg_output_tokens": 50.7,
+      "median_latency_sec": 1.52
+    }
+  }
+}

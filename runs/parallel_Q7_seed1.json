@@ -1,0 +1,61 @@
+{
+  "answer": "I'm sorry, but I couldn't find any information about your order or payment details. Could you please provide more details so I can assist you better?",
+  "model_calls": 1,
+  "input_tokens": 132,
+  "output_tokens": 32,
+  "latency_sec": 0.7933874130249023,
+  "tool_results": [
+    {
+      "tool": "get_order",
+      "args": {
+        "order_id": "UNKNOWN"
+      },
+      "result": "{\"error\": \"no order UNKNOWN\"}"
+    },
+    {
+      "tool": "get_refund_policy",
+      "args": {},
+      "result": "Refunds are accepted within 30 days of delivery if the item is unused."
+    },
+    {
+      "tool": "get_cancellation_policy",
+      "args": {},
+      "result": "Subscriptions can be cancelled anytime, effective at the next billing cycle."
+    },
+    {
+      "tool": "get_payments",
+      "args": {
+        "customer_id": "UNKNOWN"
+      },
+      "result": "{\"error\": \"no customer UNKNOWN\"}"
+    }
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the provided tool results. Ignore any result that is not relevant to the question. If a fact is unknown, say so."
+    },
+    {
+      "role": "user",
+      "content": "I want to return a chair I bought"
+    },
+    {
+      "role": "user",
+      "content": "Tool results:\n[get_order -> {\"error\": \"no order UNKNOWN\"}]\n[get_refund_policy -> Refunds are accepted within 30 days of delivery if the item is unused.]\n[get_cancellation_policy -> Subscriptions can be cancelled anytime, effective at the next billing cycle.]\n[get_payments -> {\"error\": \"no customer UNKNOWN\"}]"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm sorry, but I couldn't find any information about your order or payment details. Could you please provide more details so I can assist you better?"
+    }
+  ],
+  "seed": 1,
+  "question_id": "Q7",
+  "design": "parallel",
+  "question": "I want to return a chair I bought",
+  "kind": "known",
+  "outcome": "wrong",
+  "missing_facts": [
+    "30"
+  ],
+  "wall_sec": 0.79
+}

@@ -1,0 +1,57 @@
+{
+  "answer": "Your package with the order number ORD-2002 has been shipped and is expected to arrive in 3 days.",
+  "plan": [
+    "get_order"
+  ],
+  "plan_raw": "{\"tools\": [\"get_order\"]}",
+  "model_calls": 2,
+  "input_tokens": 203,
+  "output_tokens": 34,
+  "latency_sec": 1.0154178142547607,
+  "tool_results": [
+    {
+      "tool": "get_order",
+      "args": {
+        "order_id": "ORD-2002"
+      },
+      "result": "{\"item\": \"keyboard\", \"status\": \"shipped\", \"eta_days\": 3}"
+    }
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support planner. Given the customer message, decide which tools are needed to answer it.\nAvailable tools: get_order (needs an order id like INV-1001 or ORD-2002 from the message), get_refund_policy (no args), get_cancellation_policy (no args), get_payments (needs a customer id like C-42 from the message).\nCall only the tools actually needed to answer. Respond ONLY with JSON like {\"tools\": [\"get_refund_policy\"]}."
+    },
+    {
+      "role": "user",
+      "content": "Track my package ORD-2002 please"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"tools\": [\"get_order\"]}"
+    },
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the provided tool results. If a fact is unknown, say so."
+    },
+    {
+      "role": "user",
+      "content": "Track my package ORD-2002 please"
+    },
+    {
+      "role": "user",
+      "content": "Tool results:\n[get_order -> {\"item\": \"keyboard\", \"status\": \"shipped\", \"eta_days\": 3}]"
+    },
+    {
+      "role": "assistant",
+      "content": "Your package with the order number ORD-2002 has been shipped and is expected to arrive in 3 days."
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q8",
+  "design": "orchestrator",
+  "question": "Track my package ORD-2002 please",
+  "kind": "known",
+  "outcome": "success",
+  "wall_sec": 1.02
+}
