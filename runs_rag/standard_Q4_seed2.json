@@ -1,0 +1,37 @@
+{
+  "answer": "Yes, your order ORD-2003 has been delivered. It was delivered 5 days ago.",
+  "model_calls": 1,
+  "input_tokens": 146,
+  "output_tokens": 23,
+  "latency_sec": 0.6682202816009521,
+  "retrieved": [
+    "order_ORD-2003",
+    "order_ORD-2002",
+    "order_INV-1002"
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the retrieved passages below. If the passages do not contain the answer, say so."
+    },
+    {
+      "role": "user",
+      "content": "Has my order ORD-2003 been delivered?"
+    },
+    {
+      "role": "user",
+      "content": "Retrieved passages:\n[order_ORD-2003 -> Order ORD-2003: desk lamp, status delivered, delivered 5 days ago.]\n[order_ORD-2002 -> Order ORD-2002: keyboard, status shipped, estimated arrival in 3 days.]\n[order_INV-1002 -> Order INV-1002: monitor, status delivered, delivered 45 days ago.]"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, your order ORD-2003 has been delivered. It was delivered 5 days ago."
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q4",
+  "arm": "standard",
+  "question": "Has my order ORD-2003 been delivered?",
+  "outcome": "success",
+  "retrieval_hit": true,
+  "wall_sec": 0.67
+}

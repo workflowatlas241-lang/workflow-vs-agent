@@ -1,0 +1,40 @@
+{
+  "answer": "Yes, you can still get a refund for order INV-1001 because it was delivered within the 30-day window and is unused.",
+  "model_calls": 1,
+  "input_tokens": 146,
+  "output_tokens": 32,
+  "latency_sec": 0.8540055751800537,
+  "retrieved": [
+    "refund_policy",
+    "order_INV-1001",
+    "order_INV-1002"
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the retrieved passages below. If the passages do not contain the answer, say so."
+    },
+    {
+      "role": "user",
+      "content": "Can I still get a refund for order INV-1001?"
+    },
+    {
+      "role": "user",
+      "content": "Retrieved passages:\n[refund_policy -> Refund policy: Refunds are accepted within 30 days of delivery if the item is unused.]\n[order_INV-1001 -> Order INV-1001: office chair, status delivered, delivered 12 days ago.]\n[order_INV-1002 -> Order INV-1002: monitor, status delivered, delivered 45 days ago.]"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, you can still get a refund for order INV-1001 because it was delivered within the 30-day window and is unused."
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q1",
+  "arm": "standard",
+  "question": "Can I still get a refund for order INV-1001?",
+  "outcome": "wrong",
+  "missing_facts": [
+    "12"
+  ],
+  "retrieval_hit": true,
+  "wall_sec": 0.85
+}

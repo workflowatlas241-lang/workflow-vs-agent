@@ -1,0 +1,40 @@
+{
+  "answer": "The issue with your billing on account C-42 appears to be a duplicate charge of $49 on October 6th. This can be seen in the payments section where it shows two charges for $49 on the same day. Please contact our support team for further assistance with resolving this discrepancy.",
+  "model_calls": 1,
+  "input_tokens": 155,
+  "output_tokens": 63,
+  "latency_sec": 1.375148057937622,
+  "retrieved": [
+    "payments_C-42",
+    "cancellation_policy",
+    "order_INV-1002"
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the retrieved passages below. If the passages do not contain the answer, say so."
+    },
+    {
+      "role": "user",
+      "content": "Something looks wrong with my billing on account C-42, can you check?"
+    },
+    {
+      "role": "user",
+      "content": "Retrieved passages:\n[payments_C-42 -> Account C-42 payments: Oct 5 charge declined, Oct 6 charged $49, Oct 6 charged $49 again (duplicate).]\n[cancellation_policy -> Cancellation policy: Subscriptions can be cancelled anytime, effective at the next billing cycle.]\n[order_INV-1002 -> Order INV-1002: monitor, status delivered, delivered 45 days ago.]"
+    },
+    {
+      "role": "assistant",
+      "content": "The issue with your billing on account C-42 appears to be a duplicate charge of $49 on October 6th. This can be seen in the payments section where it shows two charges for $49 on the same day. Please contact our support team for further assistance with resolving this discrepancy."
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q11",
+  "arm": "standard",
+  "question": "Something looks wrong with my billing on account C-42, can you check?",
+  "outcome": "wrong",
+  "missing_facts": [
+    "declined"
+  ],
+  "retrieval_hit": true,
+  "wall_sec": 1.38
+}

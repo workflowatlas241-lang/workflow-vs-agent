@@ -1,0 +1,32 @@
+{
+  "answer": "I'm sorry, but I don't have access to your specific account details or transaction history. If you're experiencing issues with a charge on your account, I recommend contacting the customer service team for the company that issued the account. They will be able to provide you with more detailed information and assistance regarding any recent charges.",
+  "model_calls": 1,
+  "input_tokens": 51,
+  "output_tokens": 65,
+  "latency_sec": 1.3519001007080078,
+  "retrieved": [],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer. You have NO access to any store data, so answer from what you know."
+    },
+    {
+      "role": "user",
+      "content": "Look into the recent charges on my account C-42"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm sorry, but I don't have access to your specific account details or transaction history. If you're experiencing issues with a charge on your account, I recommend contacting the customer service team for the company that issued the account. They will be able to provide you with more detailed information and assistance regarding any recent charges."
+    }
+  ],
+  "seed": 3,
+  "question_id": "Q12",
+  "arm": "no-rag",
+  "question": "Look into the recent charges on my account C-42",
+  "outcome": "wrong",
+  "missing_facts": [
+    "declined"
+  ],
+  "retrieval_hit": false,
+  "wall_sec": 1.35
+}

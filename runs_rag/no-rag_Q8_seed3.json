@@ -1,0 +1,32 @@
+{
+  "answer": "I'm sorry, but I don't have access to real-time tracking information for specific packages. If you're looking to track a package, you'll need to use the shipping company's website or contact their customer service directly. They will be able to provide you with accurate and up-to-date tracking details for your package using its unique tracking number.",
+  "model_calls": 1,
+  "input_tokens": 49,
+  "output_tokens": 70,
+  "latency_sec": 1.5734703540802002,
+  "retrieved": [],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer. You have NO access to any store data, so answer from what you know."
+    },
+    {
+      "role": "user",
+      "content": "Track my package ORD-2002 please"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm sorry, but I don't have access to real-time tracking information for specific packages. If you're looking to track a package, you'll need to use the shipping company's website or contact their customer service directly. They will be able to provide you with accurate and up-to-date tracking details for your package using its unique tracking number."
+    }
+  ],
+  "seed": 3,
+  "question_id": "Q8",
+  "arm": "no-rag",
+  "question": "Track my package ORD-2002 please",
+  "outcome": "wrong",
+  "missing_facts": [
+    "3"
+  ],
+  "retrieval_hit": false,
+  "wall_sec": 1.57
+}

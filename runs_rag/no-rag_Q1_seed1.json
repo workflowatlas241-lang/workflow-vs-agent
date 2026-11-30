@@ -1,0 +1,33 @@
+{
+  "answer": "I'm sorry, but as an AI, I don't have real-time access to specific order statuses or databases. However, if you provide me with the details of your order, such as the order number and any relevant information, I can try to help guide you through the process of getting a refund. Please let me know how I can assist you further!",
+  "model_calls": 1,
+  "input_tokens": 54,
+  "output_tokens": 73,
+  "latency_sec": 1.4056851863861084,
+  "retrieved": [],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer. You have NO access to any store data, so answer from what you know."
+    },
+    {
+      "role": "user",
+      "content": "Can I still get a refund for order INV-1001?"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm sorry, but as an AI, I don't have real-time access to specific order statuses or databases. However, if you provide me with the details of your order, such as the order number and any relevant information, I can try to help guide you through the process of getting a refund. Please let me know how I can assist you further!"
+    }
+  ],
+  "seed": 1,
+  "question_id": "Q1",
+  "arm": "no-rag",
+  "question": "Can I still get a refund for order INV-1001?",
+  "outcome": "wrong",
+  "missing_facts": [
+    "30",
+    "12"
+  ],
+  "retrieval_hit": false,
+  "wall_sec": 1.41
+}

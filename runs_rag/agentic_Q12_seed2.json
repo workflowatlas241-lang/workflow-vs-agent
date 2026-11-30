@@ -1,0 +1,51 @@
+{
+  "answer": "It appears that there were two duplicate charges of $49 on your account C-42 on October 6th. Additionally, there was a declined charge on the same day. If you have any questions or need further assistance with these charges, please let me know.",
+  "model_calls": 2,
+  "input_tokens": 554,
+  "output_tokens": 79,
+  "latency_sec": 1.9520306587219238,
+  "retrieved": [
+    "payments_C-42",
+    "cancellation_policy",
+    "order_INV-1002"
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. You can call a search tool to look up store policies, orders, and payments. Decide for yourself whether you need to search, and search as many times as needed. Answer the customer. Never invent data."
+    },
+    {
+      "role": "user",
+      "content": "Look into the recent charges on my account C-42"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "search",
+            "arguments": {
+              "query": "recent charges for account C-42"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[payments_C-42 -> Account C-42 payments: Oct 5 charge declined, Oct 6 charged $49, Oct 6 charged $49 again (duplicate).]\n[cancellation_policy -> Cancellation policy: Subscriptions can be cancelled anytime, effective at the next billing cycle.]\n[order_INV-1002 -> Order INV-1002: monitor, status delivered, delivered 45 days ago.]"
+    },
+    {
+      "role": "assistant",
+      "content": "It appears that there were two duplicate charges of $49 on your account C-42 on October 6th. Additionally, there was a declined charge on the same day. If you have any questions or need further assistance with these charges, please let me know."
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q12",
+  "arm": "agentic",
+  "question": "Look into the recent charges on my account C-42",
+  "outcome": "success",
+  "retrieval_hit": true,
+  "wall_sec": 1.95
+}

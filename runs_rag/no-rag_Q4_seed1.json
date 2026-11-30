@@ -1,0 +1,32 @@
+{
+  "answer": "I'm sorry, but I don't have access to your specific order details or delivery status. If you need to check the status of your order ORD-2003, I recommend contacting the customer service team for the store where you made the purchase. They will be able to provide you with accurate information regarding the delivery status of your order.",
+  "model_calls": 1,
+  "input_tokens": 51,
+  "output_tokens": 71,
+  "latency_sec": 1.4804115295410156,
+  "retrieved": [],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer. You have NO access to any store data, so answer from what you know."
+    },
+    {
+      "role": "user",
+      "content": "Has my order ORD-2003 been delivered?"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm sorry, but I don't have access to your specific order details or delivery status. If you need to check the status of your order ORD-2003, I recommend contacting the customer service team for the store where you made the purchase. They will be able to provide you with accurate information regarding the delivery status of your order."
+    }
+  ],
+  "seed": 1,
+  "question_id": "Q4",
+  "arm": "no-rag",
+  "question": "Has my order ORD-2003 been delivered?",
+  "outcome": "wrong",
+  "missing_facts": [
+    "delivered"
+  ],
+  "retrieval_hit": false,
+  "wall_sec": 1.48
+}

@@ -1,0 +1,32 @@
+{
+  "answer": "I'm sorry, but I don't have access to specific order information or tracking details for individual orders. If you need assistance with locating your order, I recommend checking the status of your order through the website where you placed it or contacting customer support directly. They will be able to provide you with the most accurate and up-to-date information regarding your order ORD-2002.",
+  "model_calls": 1,
+  "input_tokens": 50,
+  "output_tokens": 78,
+  "latency_sec": 1.6362287998199463,
+  "retrieved": [],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer. You have NO access to any store data, so answer from what you know."
+    },
+    {
+      "role": "user",
+      "content": "Where is my order ORD-2002?"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm sorry, but I don't have access to specific order information or tracking details for individual orders. If you need assistance with locating your order, I recommend checking the status of your order through the website where you placed it or contacting customer support directly. They will be able to provide you with the most accurate and up-to-date information regarding your order ORD-2002."
+    }
+  ],
+  "seed": 3,
+  "question_id": "Q3",
+  "arm": "no-rag",
+  "question": "Where is my order ORD-2002?",
+  "outcome": "wrong",
+  "missing_facts": [
+    "3"
+  ],
+  "retrieval_hit": false,
+  "wall_sec": 1.64
+}

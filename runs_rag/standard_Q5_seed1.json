@@ -1,0 +1,37 @@
+{
+  "answer": "To cancel your subscription, you can do so anytime, and it will be effective at the next billing cycle.",
+  "model_calls": 1,
+  "input_tokens": 142,
+  "output_tokens": 23,
+  "latency_sec": 0.6341562271118164,
+  "retrieved": [
+    "cancellation_policy",
+    "refund_policy",
+    "payments_C-42"
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the retrieved passages below. If the passages do not contain the answer, say so."
+    },
+    {
+      "role": "user",
+      "content": "How do I cancel my subscription?"
+    },
+    {
+      "role": "user",
+      "content": "Retrieved passages:\n[cancellation_policy -> Cancellation policy: Subscriptions can be cancelled anytime, effective at the next billing cycle.]\n[refund_policy -> Refund policy: Refunds are accepted within 30 days of delivery if the item is unused.]\n[payments_C-42 -> Account C-42 payments: Oct 5 charge declined, Oct 6 charged $49, Oct 6 charged $49 again (duplicate).]"
+    },
+    {
+      "role": "assistant",
+      "content": "To cancel your subscription, you can do so anytime, and it will be effective at the next billing cycle."
+    }
+  ],
+  "seed": 1,
+  "question_id": "Q5",
+  "arm": "standard",
+  "question": "How do I cancel my subscription?",
+  "outcome": "success",
+  "retrieval_hit": true,
+  "wall_sec": 0.71
+}

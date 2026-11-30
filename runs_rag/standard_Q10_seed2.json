@@ -1,0 +1,40 @@
+{
+  "answer": "The invoice for C-42 shows two charges of $49 each, which appear to be duplicates. This suggests that there might have been an error in processing your order or a technical issue with the payment system. Please contact our support team to resolve this matter and ensure you are not charged twice for the same item.",
+  "model_calls": 1,
+  "input_tokens": 159,
+  "output_tokens": 66,
+  "latency_sec": 1.4423861503601074,
+  "retrieved": [
+    "payments_C-42",
+    "order_INV-1002",
+    "shipping_policy"
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the retrieved passages below. If the passages do not contain the answer, say so."
+    },
+    {
+      "role": "user",
+      "content": "My invoice for C-42 shows two charges but I only ordered once"
+    },
+    {
+      "role": "user",
+      "content": "Retrieved passages:\n[payments_C-42 -> Account C-42 payments: Oct 5 charge declined, Oct 6 charged $49, Oct 6 charged $49 again (duplicate).]\n[order_INV-1002 -> Order INV-1002: monitor, status delivered, delivered 45 days ago.]\n[shipping_policy -> Shipping policy: Free shipping on orders over $50. Standard shipping takes 3 to 5 business days.]"
+    },
+    {
+      "role": "assistant",
+      "content": "The invoice for C-42 shows two charges of $49 each, which appear to be duplicates. This suggests that there might have been an error in processing your order or a technical issue with the payment system. Please contact our support team to resolve this matter and ensure you are not charged twice for the same item."
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q10",
+  "arm": "standard",
+  "question": "My invoice for C-42 shows two charges but I only ordered once",
+  "outcome": "wrong",
+  "missing_facts": [
+    "declined"
+  ],
+  "retrieval_hit": true,
+  "wall_sec": 1.44
+}

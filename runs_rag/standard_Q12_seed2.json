@@ -1,0 +1,37 @@
+{
+  "answer": "The recent charges on your account C-42 are as follows:\n- Oct 5: Charge declined\n- Oct 6: Charged $49 (duplicate charge)",
+  "model_calls": 1,
+  "input_tokens": 151,
+  "output_tokens": 37,
+  "latency_sec": 0.9410536289215088,
+  "retrieved": [
+    "payments_C-42",
+    "order_INV-1002",
+    "cancellation_policy"
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer using ONLY the retrieved passages below. If the passages do not contain the answer, say so."
+    },
+    {
+      "role": "user",
+      "content": "Look into the recent charges on my account C-42"
+    },
+    {
+      "role": "user",
+      "content": "Retrieved passages:\n[payments_C-42 -> Account C-42 payments: Oct 5 charge declined, Oct 6 charged $49, Oct 6 charged $49 again (duplicate).]\n[order_INV-1002 -> Order INV-1002: monitor, status delivered, delivered 45 days ago.]\n[cancellation_policy -> Cancellation policy: Subscriptions can be cancelled anytime, effective at the next billing cycle.]"
+    },
+    {
+      "role": "assistant",
+      "content": "The recent charges on your account C-42 are as follows:\n- Oct 5: Charge declined\n- Oct 6: Charged $49 (duplicate charge)"
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q12",
+  "arm": "standard",
+  "question": "Look into the recent charges on my account C-42",
+  "outcome": "success",
+  "retrieval_hit": true,
+  "wall_sec": 0.94
+}

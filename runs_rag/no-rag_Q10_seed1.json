@@ -1,0 +1,32 @@
+{
+  "answer": "I'm sorry to hear that you're experiencing an issue with your invoice. It's possible that there could be a mistake in the billing process or that additional items were added to your order without your knowledge. \n\nTo resolve this, I recommend reaching out to the customer service team at the store where you made the purchase. They should be able to review your order and provide an explanation for any charges that may have been incurred. If there was an error, they can help correct it and issue a refund if necessary.\n\nIn the meantime, make sure to keep all communication regarding this matter in writing, including any emails or phone calls you have with customer service. This will help ensure that your concerns are addressed promptly and effectively.",
+  "model_calls": 1,
+  "input_tokens": 54,
+  "output_tokens": 145,
+  "latency_sec": 2.7593493461608887,
+  "retrieved": [],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. Answer the customer. You have NO access to any store data, so answer from what you know."
+    },
+    {
+      "role": "user",
+      "content": "My invoice for C-42 shows two charges but I only ordered once"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm sorry to hear that you're experiencing an issue with your invoice. It's possible that there could be a mistake in the billing process or that additional items were added to your order without your knowledge. \n\nTo resolve this, I recommend reaching out to the customer service team at the store where you made the purchase. They should be able to review your order and provide an explanation for any charges that may have been incurred. If there was an error, they can help correct it and issue a refund if necessary.\n\nIn the meantime, make sure to keep all communication regarding this matter in writing, including any emails or phone calls you have with customer service. This will help ensure that your concerns are addressed promptly and effectively."
+    }
+  ],
+  "seed": 1,
+  "question_id": "Q10",
+  "arm": "no-rag",
+  "question": "My invoice for C-42 shows two charges but I only ordered once",
+  "outcome": "wrong",
+  "missing_facts": [
+    "declined"
+  ],
+  "retrieval_hit": false,
+  "wall_sec": 2.76
+}

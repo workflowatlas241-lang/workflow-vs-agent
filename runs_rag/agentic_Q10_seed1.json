@@ -1,0 +1,54 @@
+{
+  "answer": "It appears that there was a duplicate charge of $49 on your invoice C-42, which is why you are seeing two charges even though you only ordered once. This could be due to an error in the payment processing system. I recommend contacting our customer support team to resolve this issue and get a refund for the duplicate charge.",
+  "model_calls": 2,
+  "input_tokens": 566,
+  "output_tokens": 93,
+  "latency_sec": 2.2269532680511475,
+  "retrieved": [
+    "payments_C-42",
+    "order_INV-1002",
+    "shipping_policy"
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. You can call a search tool to look up store policies, orders, and payments. Decide for yourself whether you need to search, and search as many times as needed. Answer the customer. Never invent data."
+    },
+    {
+      "role": "user",
+      "content": "My invoice for C-42 shows two charges but I only ordered once"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "search",
+            "arguments": {
+              "query": "invoice C-42 two charges single order"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[payments_C-42 -> Account C-42 payments: Oct 5 charge declined, Oct 6 charged $49, Oct 6 charged $49 again (duplicate).]\n[order_INV-1002 -> Order INV-1002: monitor, status delivered, delivered 45 days ago.]\n[shipping_policy -> Shipping policy: Free shipping on orders over $50. Standard shipping takes 3 to 5 business days.]"
+    },
+    {
+      "role": "assistant",
+      "content": "It appears that there was a duplicate charge of $49 on your invoice C-42, which is why you are seeing two charges even though you only ordered once. This could be due to an error in the payment processing system. I recommend contacting our customer support team to resolve this issue and get a refund for the duplicate charge."
+    }
+  ],
+  "seed": 1,
+  "question_id": "Q10",
+  "arm": "agentic",
+  "question": "My invoice for C-42 shows two charges but I only ordered once",
+  "outcome": "wrong",
+  "missing_facts": [
+    "declined"
+  ],
+  "retrieval_hit": true,
+  "wall_sec": 2.26
+}

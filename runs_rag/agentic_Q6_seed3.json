@@ -1,0 +1,51 @@
+{
+  "answer": "The refund policy is as follows:\n\nRefunds are accepted within 30 days of delivery if the item is unused.",
+  "model_calls": 2,
+  "input_tokens": 532,
+  "output_tokens": 42,
+  "latency_sec": 1.34425950050354,
+  "retrieved": [
+    "refund_policy",
+    "cancellation_policy",
+    "payments_C-42"
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. You can call a search tool to look up store policies, orders, and payments. Decide for yourself whether you need to search, and search as many times as needed. Answer the customer. Never invent data."
+    },
+    {
+      "role": "user",
+      "content": "What is your refund policy?"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "search",
+            "arguments": {
+              "query": "refund policy"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[refund_policy -> Refund policy: Refunds are accepted within 30 days of delivery if the item is unused.]\n[cancellation_policy -> Cancellation policy: Subscriptions can be cancelled anytime, effective at the next billing cycle.]\n[payments_C-42 -> Account C-42 payments: Oct 5 charge declined, Oct 6 charged $49, Oct 6 charged $49 again (duplicate).]"
+    },
+    {
+      "role": "assistant",
+      "content": "The refund policy is as follows:\n\nRefunds are accepted within 30 days of delivery if the item is unused."
+    }
+  ],
+  "seed": 3,
+  "question_id": "Q6",
+  "arm": "agentic",
+  "question": "What is your refund policy?",
+  "outcome": "success",
+  "retrieval_hit": true,
+  "wall_sec": 1.34
+}

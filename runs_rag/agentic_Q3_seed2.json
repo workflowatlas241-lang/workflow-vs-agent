@@ -1,0 +1,51 @@
+{
+  "answer": "Your order ORD-2002 is shipped and is expected to arrive in 3 days.",
+  "model_calls": 2,
+  "input_tokens": 548,
+  "output_tokens": 44,
+  "latency_sec": 1.3048219680786133,
+  "retrieved": [
+    "order_ORD-2002",
+    "order_ORD-2003",
+    "order_INV-1002"
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. You can call a search tool to look up store policies, orders, and payments. Decide for yourself whether you need to search, and search as many times as needed. Answer the customer. Never invent data."
+    },
+    {
+      "role": "user",
+      "content": "Where is my order ORD-2002?"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "search",
+            "arguments": {
+              "query": "ORD-2002 order status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[order_ORD-2002 -> Order ORD-2002: keyboard, status shipped, estimated arrival in 3 days.]\n[order_ORD-2003 -> Order ORD-2003: desk lamp, status delivered, delivered 5 days ago.]\n[order_INV-1002 -> Order INV-1002: monitor, status delivered, delivered 45 days ago.]"
+    },
+    {
+      "role": "assistant",
+      "content": "Your order ORD-2002 is shipped and is expected to arrive in 3 days."
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q3",
+  "arm": "agentic",
+  "question": "Where is my order ORD-2002?",
+  "outcome": "success",
+  "retrieval_hit": true,
+  "wall_sec": 1.31
+}

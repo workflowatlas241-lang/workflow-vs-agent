@@ -1,0 +1,51 @@
+{
+  "answer": "Your order ORD-2003 has been delivered. It was delivered 5 days ago.",
+  "model_calls": 2,
+  "input_tokens": 550,
+  "output_tokens": 44,
+  "latency_sec": 1.4078869819641113,
+  "retrieved": [
+    "order_ORD-2003",
+    "order_ORD-2002",
+    "order_INV-1002"
+  ],
+  "transcript": [
+    {
+      "role": "system",
+      "content": "You are a support assistant. You can call a search tool to look up store policies, orders, and payments. Decide for yourself whether you need to search, and search as many times as needed. Answer the customer. Never invent data."
+    },
+    {
+      "role": "user",
+      "content": "Has my order ORD-2003 been delivered?"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "search",
+            "arguments": {
+              "query": "ORD-2003 delivery status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[order_ORD-2003 -> Order ORD-2003: desk lamp, status delivered, delivered 5 days ago.]\n[order_ORD-2002 -> Order ORD-2002: keyboard, status shipped, estimated arrival in 3 days.]\n[order_INV-1002 -> Order INV-1002: monitor, status delivered, delivered 45 days ago.]"
+    },
+    {
+      "role": "assistant",
+      "content": "Your order ORD-2003 has been delivered. It was delivered 5 days ago."
+    }
+  ],
+  "seed": 2,
+  "question_id": "Q4",
+  "arm": "agentic",
+  "question": "Has my order ORD-2003 been delivered?",
+  "outcome": "success",
+  "retrieval_hit": true,
+  "wall_sec": 1.41
+}
