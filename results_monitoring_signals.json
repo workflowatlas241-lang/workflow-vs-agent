@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T01:00:54",
+  "generated_at": "2026-12-03T01:20:50",
   "sources": [
     "results.json",
     "results_error_handling.json",
@@ -16,12 +16,20 @@
   },
   "matrix": [
     {
-      "failure": "wrong answer",
-      "observed": "agent: 9 of 36 runs answered wrong",
-      "signal": "deterministic fact-check evaluation",
+      "failure": "wrong answer in the agent experiment",
+      "observed": "agent: 9 of 36 runs classified wrong by the harness grader",
+      "signal": "correctness evaluation",
+      "evidence_level": "measured_outcome",
+      "source": "results.json",
+      "note": "graded against ground truth by the harness; a production detector was not run on these 9"
+    },
+    {
+      "failure": "seeded bugs in the detector test",
+      "observed": "deterministic fact-check caught 6 of 6 seeded bugs",
+      "signal": "deterministic fact-check",
       "evidence_level": "measured_detection",
-      "source": "results.json; results_test_layers.json",
-      "note": "the harness grader classified these, and the fact-check layer caught 6/6 seeded bugs"
+      "source": "results_test_layers.json",
+      "note": "we ran the checker on seeded bugs and wrote down its verdicts"
     },
     {
       "failure": "wrong answer missed by a same-size judge",

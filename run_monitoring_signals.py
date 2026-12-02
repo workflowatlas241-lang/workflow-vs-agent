@@ -41,16 +41,26 @@ def main():
 
     rows = []
 
-    # 1. Wrong answer (agent): 9 of 36. The deterministic fact-check grader in the
-    #    harness flagged them (that is how we know they are wrong), and the
-    #    test-layers experiment measured a deterministic fact-check at 6/6 recall.
+    # 1. Wrong answers in the agent experiment: the harness grader classified them
+    #    against ground truth. That is grading, not a detector test.
     rows.append({
-        "failure": "wrong answer",
-        "observed": f"agent: {wf['agent']['wrong']} of {wf['agent']['runs']} runs answered wrong",
-        "signal": "deterministic fact-check evaluation",
+        "failure": "wrong answer in the agent experiment",
+        "observed": f"agent: {wf['agent']['wrong']} of {wf['agent']['runs']} runs classified wrong by the harness grader",
+        "signal": "correctness evaluation",
+        "evidence_level": "measured_outcome",
+        "source": "results.json",
+        "note": "graded against ground truth by the harness; a production detector was not run on these 9",
+    })
+
+    # 2. Seeded bugs in the detector test: we actually ran a deterministic
+    #    fact-check on seeded bugs and recorded that it fired.
+    rows.append({
+        "failure": "seeded bugs in the detector test",
+        "observed": f"deterministic fact-check caught {tl['deterministic']['tp']} of {tl['deterministic']['tp'] + tl['deterministic']['fn']} seeded bugs",
+        "signal": "deterministic fact-check",
         "evidence_level": "measured_detection",
-        "source": "results.json; results_test_layers.json",
-        "note": "the harness grader classified these, and the fact-check layer caught 6/6 seeded bugs",
+        "source": "results_test_layers.json",
+        "note": "we ran the checker on seeded bugs and wrote down its verdicts",
     })
 
     # 2. Wrong answer vs a weak LLM judge: the judge passed the wrong answers.
