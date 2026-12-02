@@ -1,0 +1,14 @@
+{
+  "answer": "(timeout — no answer)",
+  "calls": 0,
+  "itok": 0,
+  "otok": 0,
+  "seed": 1,
+  "question_id": "Q6",
+  "arm": "none",
+  "failure_type": "transient",
+  "question": "What is your refund policy?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 0.0
+}

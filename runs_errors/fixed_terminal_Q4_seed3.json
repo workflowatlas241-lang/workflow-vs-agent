@@ -1,0 +1,14 @@
+{
+  "answer": "(gave up after retries)",
+  "calls": 3,
+  "itok": 195,
+  "otok": 54,
+  "seed": 3,
+  "question_id": "Q4",
+  "arm": "fixed",
+  "failure_type": "terminal",
+  "question": "Has my order ORD-2003 been delivered?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 1.72
+}

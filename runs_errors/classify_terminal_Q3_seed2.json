@@ -1,0 +1,14 @@
+{
+  "answer": "Your order ORD-2002 has been shipped and is expected to arrive in 3 days.",
+  "calls": 2,
+  "itok": 144,
+  "otok": 29,
+  "seed": 2,
+  "question_id": "Q3",
+  "arm": "classify",
+  "failure_type": "terminal",
+  "question": "Where is my order ORD-2002?",
+  "outcome": "success",
+  "recovered": true,
+  "wall_sec": 1.44
+}

@@ -1,0 +1,14 @@
+{
+  "answer": "To cancel your subscription, please contact our support team with your customer ID so we can assist you further.",
+  "calls": 1,
+  "itok": 70,
+  "otok": 22,
+  "seed": 1,
+  "question_id": "Q5",
+  "arm": "backoff",
+  "failure_type": "transient",
+  "question": "How do I cancel my subscription?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 1.68
+}

@@ -1,0 +1,14 @@
+{
+  "answer": "(gave up after retries)",
+  "calls": 3,
+  "itok": 204,
+  "otok": 84,
+  "seed": 1,
+  "question_id": "Q12",
+  "arm": "fixed",
+  "failure_type": "terminal",
+  "question": "Look into the recent charges on my account C-42",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 2.13
+}

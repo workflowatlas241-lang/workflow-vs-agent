@@ -1,0 +1,14 @@
+{
+  "answer": "(timeout — no answer)",
+  "calls": 0,
+  "itok": 0,
+  "otok": 0,
+  "seed": 3,
+  "question_id": "Q11",
+  "arm": "none",
+  "failure_type": "transient",
+  "question": "Something looks wrong with my billing on account C-42, can you check?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 0.0
+}

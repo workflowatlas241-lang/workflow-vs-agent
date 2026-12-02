@@ -1,0 +1,14 @@
+{
+  "answer": "The refund policy is as follows: within 30 days of delivery if the item remains unused.",
+  "calls": 1,
+  "itok": 73,
+  "otok": 21,
+  "seed": 2,
+  "question_id": "Q6",
+  "arm": "classify",
+  "failure_type": "transient",
+  "question": "What is your refund policy?",
+  "outcome": "success",
+  "recovered": true,
+  "wall_sec": 1.63
+}

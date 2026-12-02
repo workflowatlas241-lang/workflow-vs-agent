@@ -1,0 +1,14 @@
+{
+  "answer": "(timeout — no answer)",
+  "calls": 0,
+  "itok": 0,
+  "otok": 0,
+  "seed": 2,
+  "question_id": "Q9",
+  "arm": "none",
+  "failure_type": "transient",
+  "question": "I was charged twice in October for my account C-42, why?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 0.0
+}

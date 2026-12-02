@@ -1,0 +1,14 @@
+{
+  "answer": "(gave up after retries)",
+  "calls": 3,
+  "itok": 201,
+  "otok": 78,
+  "seed": 3,
+  "question_id": "Q7",
+  "arm": "backoff",
+  "failure_type": "terminal",
+  "question": "I want to return a chair I bought",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 10.11
+}

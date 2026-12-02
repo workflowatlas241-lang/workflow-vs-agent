@@ -1,0 +1,14 @@
+{
+  "answer": "I'm sorry, but I need the customer id to assist with your issue.",
+  "calls": 1,
+  "itok": 71,
+  "otok": 17,
+  "seed": 3,
+  "question_id": "Q9",
+  "arm": "none",
+  "failure_type": "terminal",
+  "question": "I was charged twice in October for my account C-42, why?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 0.64
+}

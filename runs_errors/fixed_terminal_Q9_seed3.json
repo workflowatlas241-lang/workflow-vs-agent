@@ -1,0 +1,14 @@
+{
+  "answer": "(gave up after retries)",
+  "calls": 3,
+  "itok": 213,
+  "otok": 51,
+  "seed": 3,
+  "question_id": "Q9",
+  "arm": "fixed",
+  "failure_type": "terminal",
+  "question": "I was charged twice in October for my account C-42, why?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 1.8
+}

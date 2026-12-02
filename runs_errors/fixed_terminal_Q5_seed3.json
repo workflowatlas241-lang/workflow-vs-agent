@@ -1,0 +1,14 @@
+{
+  "answer": "(gave up after retries)",
+  "calls": 3,
+  "itok": 195,
+  "otok": 75,
+  "seed": 3,
+  "question_id": "Q5",
+  "arm": "fixed",
+  "failure_type": "terminal",
+  "question": "How do I cancel my subscription?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 2.7
+}

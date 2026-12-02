@@ -1,0 +1,14 @@
+{
+  "answer": "I'm sorry, but I need the customer id to track your package. Please provide it so I can assist you further.",
+  "calls": 1,
+  "itok": 64,
+  "otok": 26,
+  "seed": 3,
+  "question_id": "Q8",
+  "arm": "none",
+  "failure_type": "terminal",
+  "question": "Track my package ORD-2002 please",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 0.84
+}

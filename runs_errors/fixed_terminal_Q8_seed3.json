@@ -1,0 +1,14 @@
+{
+  "answer": "(gave up after retries)",
+  "calls": 3,
+  "itok": 192,
+  "otok": 78,
+  "seed": 3,
+  "question_id": "Q8",
+  "arm": "fixed",
+  "failure_type": "terminal",
+  "question": "Track my package ORD-2002 please",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 2.45
+}

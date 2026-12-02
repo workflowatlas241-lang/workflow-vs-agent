@@ -1,0 +1,14 @@
+{
+  "answer": "(timeout — no answer)",
+  "calls": 0,
+  "itok": 0,
+  "otok": 0,
+  "seed": 3,
+  "question_id": "Q1",
+  "arm": "none",
+  "failure_type": "transient",
+  "question": "Can I still get a refund for order INV-1001?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 0.0
+}

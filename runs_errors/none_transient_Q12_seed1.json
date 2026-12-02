@@ -1,0 +1,14 @@
+{
+  "answer": "(timeout — no answer)",
+  "calls": 0,
+  "itok": 0,
+  "otok": 0,
+  "seed": 1,
+  "question_id": "Q12",
+  "arm": "none",
+  "failure_type": "transient",
+  "question": "Look into the recent charges on my account C-42",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 0.0
+}

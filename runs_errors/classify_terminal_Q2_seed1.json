@@ -1,0 +1,14 @@
+{
+  "answer": "I need the customer id to answer your question.",
+  "calls": 1,
+  "itok": 77,
+  "otok": 11,
+  "seed": 1,
+  "question_id": "Q2",
+  "arm": "classify",
+  "failure_type": "terminal",
+  "question": "Can I still get a refund for order INV-1002?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 0.46
+}

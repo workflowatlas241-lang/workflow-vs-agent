@@ -1,0 +1,14 @@
+{
+  "answer": "I see that there are duplicate charges of $49 on your account for October 6. The payment from October 5 was declined. If you need further assistance or have any questions, please let me know!",
+  "calls": 2,
+  "itok": 170,
+  "otok": 49,
+  "seed": 2,
+  "question_id": "Q11",
+  "arm": "classify",
+  "failure_type": "terminal",
+  "question": "Something looks wrong with my billing on account C-42, can you check?",
+  "outcome": "success",
+  "recovered": true,
+  "wall_sec": 1.91
+}

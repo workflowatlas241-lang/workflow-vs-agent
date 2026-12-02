@@ -1,0 +1,14 @@
+{
+  "answer": "The duplicate charge of $49 on your account C-42 occurred on October 6. You were charged twice because there was an error in processing the payment that day. The first attempt to charge your account was declined, and then it was mistakenly processed a second time. If you need further assistance or have any questions about this transaction, please let me know.",
+  "calls": 2,
+  "itok": 168,
+  "otok": 80,
+  "seed": 1,
+  "question_id": "Q9",
+  "arm": "classify",
+  "failure_type": "terminal",
+  "question": "I was charged twice in October for my account C-42, why?",
+  "outcome": "success",
+  "recovered": true,
+  "wall_sec": 2.2
+}

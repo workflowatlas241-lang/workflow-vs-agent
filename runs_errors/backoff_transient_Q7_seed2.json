@@ -1,0 +1,14 @@
+{
+  "answer": "To process your return, please provide your customer ID so we can assist you further.",
+  "calls": 1,
+  "itok": 76,
+  "otok": 18,
+  "seed": 2,
+  "question_id": "Q7",
+  "arm": "backoff",
+  "failure_type": "transient",
+  "question": "I want to return a chair I bought",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 1.59
+}

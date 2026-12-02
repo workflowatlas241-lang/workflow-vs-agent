@@ -1,0 +1,14 @@
+{
+  "answer": "Yes, you can still get a refund for order INV-1001 as it was delivered 12 days ago and is within the 30-day refund period. Please provide your customer ID to proceed with the refund request.",
+  "calls": 1,
+  "itok": 100,
+  "otok": 49,
+  "seed": 2,
+  "question_id": "Q1",
+  "arm": "classify",
+  "failure_type": "transient",
+  "question": "Can I still get a refund for order INV-1001?",
+  "outcome": "success",
+  "recovered": true,
+  "wall_sec": 2.11
+}

@@ -1,0 +1,14 @@
+{
+  "answer": "(gave up after retries)",
+  "calls": 3,
+  "itok": 192,
+  "otok": 33,
+  "seed": 3,
+  "question_id": "Q6",
+  "arm": "backoff",
+  "failure_type": "terminal",
+  "question": "What is your refund policy?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 8.71
+}

@@ -1,0 +1,14 @@
+{
+  "answer": "I'm sorry, but I need the customer id to assist you with your billing issue. Please provide it so I can help you further.",
+  "calls": 1,
+  "itok": 72,
+  "otok": 29,
+  "seed": 3,
+  "question_id": "Q11",
+  "arm": "none",
+  "failure_type": "terminal",
+  "question": "Something looks wrong with my billing on account C-42, can you check?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 0.65
+}

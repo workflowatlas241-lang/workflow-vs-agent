@@ -1,0 +1,14 @@
+{
+  "answer": "The duplicate charge of $49 on your account C-42 occurred on October 6. This was likely due to a system error or an issue with the payment processing that resulted in two transactions being recorded instead of one. If you need further assistance, please provide your customer ID so we can look into this matter more thoroughly.",
+  "calls": 1,
+  "itok": 100,
+  "otok": 68,
+  "seed": 2,
+  "question_id": "Q9",
+  "arm": "fixed",
+  "failure_type": "transient",
+  "question": "I was charged twice in October for my account C-42, why?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 1.32
+}

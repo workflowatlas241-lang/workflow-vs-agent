@@ -1,0 +1,14 @@
+{
+  "answer": "Yes, your order ORD-2003 has been delivered. It was a desk lamp and it arrived 5 days ago.",
+  "calls": 2,
+  "itok": 146,
+  "otok": 35,
+  "seed": 2,
+  "question_id": "Q4",
+  "arm": "classify",
+  "failure_type": "terminal",
+  "question": "Has my order ORD-2003 been delivered?",
+  "outcome": "success",
+  "recovered": true,
+  "wall_sec": 1.17
+}

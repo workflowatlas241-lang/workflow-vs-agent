@@ -1,0 +1,14 @@
+{
+  "answer": "(timeout — no answer)",
+  "calls": 0,
+  "itok": 0,
+  "otok": 0,
+  "seed": 2,
+  "question_id": "Q3",
+  "arm": "none",
+  "failure_type": "transient",
+  "question": "Where is my order ORD-2002?",
+  "outcome": "wrong",
+  "recovered": false,
+  "wall_sec": 0.0
+}

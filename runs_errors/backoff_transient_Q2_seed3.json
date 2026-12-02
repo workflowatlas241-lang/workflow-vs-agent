@@ -1,0 +1,14 @@
+{
+  "answer": "No, you cannot get a refund for order INV-1002 because it was delivered 45 days ago, which exceeds the 30-day refund period specified in your refund policy.",
+  "calls": 1,
+  "itok": 99,
+  "otok": 41,
+  "seed": 3,
+  "question_id": "Q2",
+  "arm": "backoff",
+  "failure_type": "transient",
+  "question": "Can I still get a refund for order INV-1002?",
+  "outcome": "success",
+  "recovered": true,
+  "wall_sec": 2.07
+}

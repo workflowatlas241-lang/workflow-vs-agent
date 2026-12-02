@@ -1,0 +1,14 @@
+{
+  "answer": "I see that there are two transactions of $49 each on your account C-42 from October 6. One was successful and the other was declined. If you need further assistance with this, please provide more details or specify what aspect of these charges you would like to investigate.",
+  "calls": 1,
+  "itok": 97,
+  "otok": 59,
+  "seed": 3,
+  "question_id": "Q12",
+  "arm": "fixed",
+  "failure_type": "transient",
+  "question": "Look into the recent charges on my account C-42",
+  "outcome": "success",
+  "recovered": true,
+  "wall_sec": 1.21
+}
