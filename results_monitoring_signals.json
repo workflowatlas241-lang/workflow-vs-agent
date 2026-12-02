@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-12-03T01:00:54",
+  "sources": [
+    "results.json",
+    "results_error_handling.json",
+    "results_test_layers.json",
+    "results_rag.json",
+    "results_evaluator_optimizer.json",
+    "results_parallel_vs_orchestrator.json"
+  ],
+  "evidence_levels": {
+    "measured_detection": "we ran a detector and recorded whether it fired",
+    "measured_signal": "we recorded the signal's data but did not test an alert",
+    "measured_outcome": "we counted the event; it may be correct behavior; no detector tested",
+    "proposed": "a suggested signal; not measured and not tested"
+  },
+  "matrix": [
+    {
+      "failure": "wrong answer",
+      "observed": "agent: 9 of 36 runs answered wrong",
+      "signal": "deterministic fact-check evaluation",
+      "evidence_level": "measured_detection",
+      "source": "results.json; results_test_layers.json",
+      "note": "the harness grader classified these, and the fact-check layer caught 6/6 seeded bugs"
+    },
+    {
+      "failure": "wrong answer missed by a same-size judge",
+      "observed": "evaluator-optimizer: evaluator passed all answers, refine loop never fired; test-layers LLM judge caught 1/6",
+      "signal": "LLM-as-judge evaluation",
+      "evidence_level": "measured_detection",
+      "source": "results_evaluator_optimizer.json; results_test_layers.json",
+      "note": "we ran the judge and recorded that it failed to catch the wrong answers"
+    },
+    {
+      "failure": "human handoff",
+      "observed": "fixed workflow: 12 of 36 runs handed off",
+      "signal": "handoff count / handoff rate",
+      "evidence_level": "measured_outcome",
+      "source": "results.json",
+      "note": "a handoff may be correct behavior; no handoff-rate alert was tested"
+    },
+    {
+      "failure": "routing error",
+      "observed": "fixed: 3, hybrid: 3",
+      "signal": "routing / intent validation",
+      "evidence_level": "measured_signal",
+      "source": "results.json",
+      "note": "recorded by the harness, but no drift baseline or time comparison was tested"
+    },
+    {
+      "failure": "high token consumption",
+      "observed": "agent 771 vs fixed 151 vs hybrid 401 tokens/run",
+      "signal": "tokens per run / cost per run",
+      "evidence_level": "measured_signal",
+      "source": "results.json",
+      "note": "consumption is measured; a cost-threshold alert was not tested"
+    },
+    {
+      "failure": "blind retry on a terminal error",
+      "observed": "fixed/backoff terminal recovery 0 of 27, classify 88.9%",
+      "signal": "retry rate / retry count",
+      "evidence_level": "measured_signal",
+      "source": "results_error_handling.json",
+      "note": "recovery measured; a retry-rate alert was not tested"
+    },
+    {
+      "failure": "silent factual error (right context, wrong answer)",
+      "observed": "standard RAG retrieved correctly 100.0% of the time but answered correctly only 75.0%",
+      "signal": "grounding / correctness evaluation",
+      "evidence_level": "proposed",
+      "source": "results_rag.json",
+      "note": "the RAG run shows the miss, but a production grounding eval was not run"
+    }
+  ]
+}
