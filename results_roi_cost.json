@@ -1,0 +1,50 @@
+{
+  "source": "results.json (workflow-vs-agent, 108 conversations, qwen2.5-coder:7b)",
+  "assumptions": {
+    "token_price_per_1M_usd": 3.0,
+    "review_cost_per_wrong_usd": 1.0,
+    "handoff_cost_usd": 5.0,
+    "note": "Token price is a mid-tier API assumption; a local model costs electricity and hardware instead, but the token COUNT transfers and the human cost dominates anyway."
+  },
+  "summary": {
+    "workflow": {
+      "runs": 36,
+      "success": 21,
+      "wrong_or_routing": 3,
+      "handoffs": 12,
+      "accuracy_pct": 58.3,
+      "avg_tokens_per_run": 150.7,
+      "tokens_per_successful_answer": 258.3,
+      "token_cost_per_success_usd": 0.00078,
+      "review_share_pct": 8.3,
+      "handoff_share_pct": 33.3,
+      "total_cost_per_success_usd": 3.001
+    },
+    "agent": {
+      "runs": 36,
+      "success": 27,
+      "wrong_or_routing": 9,
+      "handoffs": 0,
+      "accuracy_pct": 75.0,
+      "avg_tokens_per_run": 770.6,
+      "tokens_per_successful_answer": 1027.5,
+      "token_cost_per_success_usd": 0.00308,
+      "review_share_pct": 25.0,
+      "handoff_share_pct": 0.0,
+      "total_cost_per_success_usd": 0.336
+    },
+    "hybrid": {
+      "runs": 36,
+      "success": 33,
+      "wrong_or_routing": 3,
+      "handoffs": 0,
+      "accuracy_pct": 91.7,
+      "avg_tokens_per_run": 400.7,
+      "tokens_per_successful_answer": 437.1,
+      "token_cost_per_success_usd": 0.00131,
+      "review_share_pct": 8.3,
+      "handoff_share_pct": 0.0,
+      "total_cost_per_success_usd": 0.092
+    }
+  }
+}
