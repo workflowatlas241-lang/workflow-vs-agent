@@ -2,7 +2,8 @@
   "model": "qwen2.5-coder:7b",
   "seeds": 3,
   "dataset_sha256_16": "7b10cefd49c1d549",
-  "generated_at": "2026-12-02T04:47:40",
+  "generated_at": "2026-12-02T17:29:57",
+  "recomputed_from_transcripts": true,
   "summary": {
     "none_transient": {
       "runs": 36,
@@ -12,53 +13,53 @@
       "avg_model_calls": 0
     },
     "none_terminal": {
-      "runs": 36,
+      "runs": 30,
       "recovered": 0,
       "recovery_rate_pct": 0.0,
-      "avg_tokens": 88.2,
+      "avg_tokens": 89.7,
       "avg_model_calls": 1
     },
     "fixed_transient": {
       "runs": 36,
       "recovered": 24,
       "recovery_rate_pct": 66.7,
-      "avg_tokens": 143.8,
-      "avg_model_calls": 1.25
+      "avg_tokens": 122.1,
+      "avg_model_calls": 1
     },
     "fixed_terminal": {
-      "runs": 36,
+      "runs": 30,
       "recovered": 0,
       "recovery_rate_pct": 0.0,
-      "avg_tokens": 263.8,
-      "avg_model_calls": 3
+      "avg_tokens": 234.9,
+      "avg_model_calls": 2.6
     },
     "backoff_transient": {
       "runs": 36,
-      "recovered": 24,
-      "recovery_rate_pct": 66.7,
-      "avg_tokens": 143.4,
-      "avg_model_calls": 1.25
+      "recovered": 26,
+      "recovery_rate_pct": 72.2,
+      "avg_tokens": 123.6,
+      "avg_model_calls": 1
     },
     "backoff_terminal": {
-      "runs": 36,
+      "runs": 30,
       "recovered": 0,
       "recovery_rate_pct": 0.0,
-      "avg_tokens": 263.8,
-      "avg_model_calls": 3
+      "avg_tokens": 234.2,
+      "avg_model_calls": 2.6
     },
     "classify_transient": {
       "runs": 36,
-      "recovered": 24,
-      "recovery_rate_pct": 66.7,
-      "avg_tokens": 142.7,
-      "avg_model_calls": 1.25
+      "recovered": 26,
+      "recovery_rate_pct": 72.2,
+      "avg_tokens": 123.6,
+      "avg_model_calls": 1
     },
     "classify_terminal": {
-      "runs": 36,
-      "recovered": 24,
-      "recovery_rate_pct": 66.7,
-      "avg_tokens": 201.4,
-      "avg_model_calls": 2.08
+      "runs": 30,
+      "recovered": 17,
+      "recovery_rate_pct": 56.7,
+      "avg_tokens": 178.5,
+      "avg_model_calls": 1.83
     }
   }
 }
