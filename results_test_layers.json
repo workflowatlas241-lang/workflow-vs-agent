@@ -1,0 +1,54 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "dataset_sha256_16": "7b10cefd49c1d549",
+  "generated_at": "2026-12-02T22:01:03",
+  "cases": 18,
+  "buggy_cases": 6,
+  "clean_cases": 12,
+  "summary": {
+    "deterministic": {
+      "tp": 6,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "fpr": 0.0,
+      "tokens": 0,
+      "latency_sec": 0.0
+    },
+    "contract": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 12,
+      "fn": 5,
+      "recall": 0.167,
+      "precision": 1.0,
+      "fpr": 0.0,
+      "tokens": 0,
+      "latency_sec": 0.0
+    },
+    "snapshot": {
+      "tp": 6,
+      "fp": 5,
+      "tn": 7,
+      "fn": 0,
+      "recall": 1.0,
+      "precision": 0.545,
+      "fpr": 0.417,
+      "tokens": 0,
+      "latency_sec": 0.0
+    },
+    "llm_judge": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 12,
+      "fn": 5,
+      "recall": 0.167,
+      "precision": 1.0,
+      "fpr": 0.0,
+      "tokens": 2653,
+      "latency_sec": 2.703
+    }
+  }
+}

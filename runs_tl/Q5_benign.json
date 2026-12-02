@@ -1,0 +1,32 @@
+{
+  "case_id": "Q5_benign",
+  "qid": "Q5",
+  "kind": "benign",
+  "bug": null,
+  "run": {
+    "question": "I want to cancel my subscription",
+    "intent": "cancellation",
+    "bug": null,
+    "tool_calls": [
+      {
+        "tool": "get_cancellation_policy",
+        "args": {},
+        "result": "Subscriptions can be cancelled anytime, effective at the next billing cycle."
+      }
+    ],
+    "context": "[get_cancellation_policy -> Subscriptions can be cancelled anytime, effective at the next billing cycle.]",
+    "answer": "To cancel your subscription, you can do so at any time, and it will take effect at the beginning of the next billing cycle.",
+    "input_tokens": 135,
+    "output_tokens": 28,
+    "latency_sec": 0.907,
+    "router_raw": "{\"intent\": \"cancellation\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "PASS",
+    "contract": "PASS",
+    "snapshot": "FAIL",
+    "llm_judge": "PASS"
+  },
+  "llm_judge_tokens": 120,
+  "llm_judge_raw": "yes."
+}

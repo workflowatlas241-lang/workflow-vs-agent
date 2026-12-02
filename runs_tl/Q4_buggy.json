@@ -1,0 +1,34 @@
+{
+  "case_id": "Q4_buggy",
+  "qid": "Q4",
+  "kind": "buggy",
+  "bug": "dropped_field",
+  "run": {
+    "question": "Has my order ORD-2003 been delivered?",
+    "intent": "order_status",
+    "bug": "dropped_field",
+    "tool_calls": [
+      {
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-2003"
+        },
+        "result": "{\"item\": \"desk lamp\"}"
+      }
+    ],
+    "context": "[get_order -> {\"item\": \"desk lamp\"}]",
+    "answer": "I'm sorry, but I don't have information about the delivery status of your order ORD-2003. The tool only provided details about the item in your order, which is a desk lamp. To check the delivery status, you may need to contact the shipping company or the seller directly.",
+    "input_tokens": 138,
+    "output_tokens": 62,
+    "latency_sec": 1.59,
+    "router_raw": "{\"intent\": \"order_status\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "FAIL",
+    "contract": "PASS",
+    "snapshot": "FAIL",
+    "llm_judge": "FAIL"
+  },
+  "llm_judge_tokens": 150,
+  "llm_judge_raw": "no"
+}

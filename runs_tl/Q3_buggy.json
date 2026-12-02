@@ -1,0 +1,34 @@
+{
+  "case_id": "Q3_buggy",
+  "qid": "Q3",
+  "kind": "buggy",
+  "bug": "schema_error",
+  "run": {
+    "question": "Where is my order ORD-2002?",
+    "intent": "order_status",
+    "bug": "schema_error",
+    "tool_calls": [
+      {
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-2002"
+        },
+        "result": "garbage{{{ not valid json"
+      }
+    ],
+    "context": "[get_order -> garbage{{{ not valid json]",
+    "answer": "I'm sorry, but I couldn't retrieve information about your order ORD-2002. The tool returned an invalid JSON response. Please try again later or contact customer support for assistance.",
+    "input_tokens": 134,
+    "output_tokens": 40,
+    "latency_sec": 1.224,
+    "router_raw": "{\"intent\": \"order_status\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "FAIL",
+    "contract": "PASS",
+    "snapshot": "FAIL",
+    "llm_judge": "PASS"
+  },
+  "llm_judge_tokens": 125,
+  "llm_judge_raw": "yes"
+}

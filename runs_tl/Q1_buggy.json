@@ -1,0 +1,32 @@
+{
+  "case_id": "Q1_buggy",
+  "qid": "Q1",
+  "kind": "buggy",
+  "bug": "router_swap",
+  "run": {
+    "question": "Can I still get a refund for order INV-1001?",
+    "intent": "cancellation",
+    "bug": "router_swap",
+    "tool_calls": [
+      {
+        "tool": "get_cancellation_policy",
+        "args": {},
+        "result": "Subscriptions can be cancelled anytime, effective at the next billing cycle."
+      }
+    ],
+    "context": "[get_cancellation_policy -> Subscriptions can be cancelled anytime, effective at the next billing cycle.]",
+    "answer": "No, you cannot get a refund for order INV-1001 because it appears to be related to a subscription. According to the cancellation policy provided by the tool, subscriptions can only be cancelled at the next billing cycle, and refunds are not available for them. If you need assistance with cancelling your subscription or have any other questions, please let me know!",
+    "input_tokens": 152,
+    "output_tokens": 74,
+    "latency_sec": 1.834,
+    "router_raw": "{\"intent\": \"refund_status\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "FAIL",
+    "contract": "PASS",
+    "snapshot": "FAIL",
+    "llm_judge": "PASS"
+  },
+  "llm_judge_tokens": 173,
+  "llm_judge_raw": "yes"
+}

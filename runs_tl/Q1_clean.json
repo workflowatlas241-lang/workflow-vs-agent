@@ -1,0 +1,39 @@
+{
+  "case_id": "Q1_clean",
+  "qid": "Q1",
+  "kind": "clean",
+  "bug": null,
+  "run": {
+    "question": "Can I still get a refund for order INV-1001?",
+    "intent": "refund_status",
+    "bug": null,
+    "tool_calls": [
+      {
+        "tool": "get_order",
+        "args": {
+          "order_id": "INV-1001"
+        },
+        "result": "{\"item\": \"office chair\", \"status\": \"delivered\", \"delivered_days_ago\": 12}"
+      },
+      {
+        "tool": "get_refund_policy",
+        "args": {},
+        "result": "Refunds are accepted within 30 days of delivery if the item is unused."
+      }
+    ],
+    "context": "[get_order -> {\"item\": \"office chair\", \"status\": \"delivered\", \"delivered_days_ago\": 12}]\n[get_refund_policy -> Refunds are accepted within 30 days of delivery if the item is unused.]",
+    "answer": "Based on the tool results, you can still get a refund for order INV-1001. The item was delivered 12 days ago, which is within the 30-day refund policy. However, please ensure that the item is unused before requesting a refund.",
+    "input_tokens": 184,
+    "output_tokens": 57,
+    "latency_sec": 1.58,
+    "router_raw": "{\"intent\": \"refund_status\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "PASS",
+    "contract": "PASS",
+    "snapshot": "PASS",
+    "llm_judge": "PASS"
+  },
+  "llm_judge_tokens": 188,
+  "llm_judge_raw": "yes"
+}

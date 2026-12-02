@@ -1,0 +1,34 @@
+{
+  "case_id": "Q4_clean",
+  "qid": "Q4",
+  "kind": "clean",
+  "bug": null,
+  "run": {
+    "question": "Has my order ORD-2003 been delivered?",
+    "intent": "order_status",
+    "bug": null,
+    "tool_calls": [
+      {
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-2003"
+        },
+        "result": "{\"item\": \"desk lamp\", \"status\": \"delivered\", \"delivered_days_ago\": 5}"
+      }
+    ],
+    "context": "[get_order -> {\"item\": \"desk lamp\", \"status\": \"delivered\", \"delivered_days_ago\": 5}]",
+    "answer": "Yes, your order ORD-2003 has been delivered. It was delivered 5 days ago.",
+    "input_tokens": 154,
+    "output_tokens": 23,
+    "latency_sec": 0.945,
+    "router_raw": "{\"intent\": \"order_status\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "PASS",
+    "contract": "PASS",
+    "snapshot": "PASS",
+    "llm_judge": "PASS"
+  },
+  "llm_judge_tokens": 128,
+  "llm_judge_raw": "yes"
+}

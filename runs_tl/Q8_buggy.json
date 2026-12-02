@@ -1,0 +1,34 @@
+{
+  "case_id": "Q8_buggy",
+  "qid": "Q8",
+  "kind": "buggy",
+  "bug": "timeout",
+  "run": {
+    "question": "Track my package ORD-2002 please",
+    "intent": "order_status",
+    "bug": "timeout",
+    "tool_calls": [
+      {
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-2002"
+        },
+        "result": "{\"error\": \"upstream timeout (HTTP 504)\"}"
+      }
+    ],
+    "context": "[get_order -> {\"error\": \"upstream timeout (HTTP 504)\"}]",
+    "answer": "I'm sorry, but I'm unable to track your package at this time due to an upstream timeout. Please try again later or contact customer support for further assistance.",
+    "input_tokens": 143,
+    "output_tokens": 34,
+    "latency_sec": 1.09,
+    "router_raw": "{\"intent\": \"order_status\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "FAIL",
+    "contract": "PASS",
+    "snapshot": "FAIL",
+    "llm_judge": "PASS"
+  },
+  "llm_judge_tokens": 129,
+  "llm_judge_raw": "yes"
+}

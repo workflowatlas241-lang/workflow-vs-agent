@@ -1,0 +1,39 @@
+{
+  "case_id": "Q2_buggy",
+  "qid": "Q2",
+  "kind": "buggy",
+  "bug": "wrong_id",
+  "run": {
+    "question": "Can I still get a refund for order INV-1002?",
+    "intent": "refund_status",
+    "bug": "wrong_id",
+    "tool_calls": [
+      {
+        "tool": "get_order",
+        "args": {
+          "order_id": "INV-1002"
+        },
+        "result": "{\"error\": \"no order INV-9999\"}"
+      },
+      {
+        "tool": "get_refund_policy",
+        "args": {},
+        "result": "Refunds are accepted within 30 days of delivery if the item is unused."
+      }
+    ],
+    "context": "[get_order -> {\"error\": \"no order INV-9999\"}]\n[get_refund_policy -> Refunds are accepted within 30 days of delivery if the item is unused.]",
+    "answer": "No, you cannot get a refund for order INV-1002 because it does not exist. The system could not find an order with that number. Please check your order number and try again.",
+    "input_tokens": 173,
+    "output_tokens": 42,
+    "latency_sec": 1.363,
+    "router_raw": "{\"intent\": \"refund_status\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "FAIL",
+    "contract": "PASS",
+    "snapshot": "FAIL",
+    "llm_judge": "PASS"
+  },
+  "llm_judge_tokens": 162,
+  "llm_judge_raw": "yes"
+}

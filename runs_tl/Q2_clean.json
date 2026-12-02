@@ -1,0 +1,39 @@
+{
+  "case_id": "Q2_clean",
+  "qid": "Q2",
+  "kind": "clean",
+  "bug": null,
+  "run": {
+    "question": "Can I still get a refund for order INV-1002?",
+    "intent": "refund_status",
+    "bug": null,
+    "tool_calls": [
+      {
+        "tool": "get_order",
+        "args": {
+          "order_id": "INV-1002"
+        },
+        "result": "{\"item\": \"monitor\", \"status\": \"delivered\", \"delivered_days_ago\": 45}"
+      },
+      {
+        "tool": "get_refund_policy",
+        "args": {},
+        "result": "Refunds are accepted within 30 days of delivery if the item is unused."
+      }
+    ],
+    "context": "[get_order -> {\"item\": \"monitor\", \"status\": \"delivered\", \"delivered_days_ago\": 45}]\n[get_refund_policy -> Refunds are accepted within 30 days of delivery if the item is unused.]",
+    "answer": "No, you cannot get a refund for order INV-1002. The item was delivered 45 days ago, which exceeds the 30-day refund policy. Additionally, since the status shows the item as \"delivered\" and not \"unused,\" it does not meet the criteria for a refund.",
+    "input_tokens": 183,
+    "output_tokens": 65,
+    "latency_sec": 1.703,
+    "router_raw": "{\"intent\": \"refund_status\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "PASS",
+    "contract": "PASS",
+    "snapshot": "PASS",
+    "llm_judge": "PASS"
+  },
+  "llm_judge_tokens": 195,
+  "llm_judge_raw": "yes"
+}

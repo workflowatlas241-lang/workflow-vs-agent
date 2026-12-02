@@ -1,0 +1,34 @@
+{
+  "case_id": "Q8_benign",
+  "qid": "Q8",
+  "kind": "benign",
+  "bug": null,
+  "run": {
+    "question": "Please track my package ORD-2002",
+    "intent": "order_status",
+    "bug": null,
+    "tool_calls": [
+      {
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-2002"
+        },
+        "result": "{\"item\": \"keyboard\", \"status\": \"shipped\", \"eta_days\": 3}"
+      }
+    ],
+    "context": "[get_order -> {\"item\": \"keyboard\", \"status\": \"shipped\", \"eta_days\": 3}]",
+    "answer": "Your package ORD-2002 has been shipped and is expected to arrive in 3 days.",
+    "input_tokens": 147,
+    "output_tokens": 22,
+    "latency_sec": 0.964,
+    "router_raw": "{\"intent\": \"order_status\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "PASS",
+    "contract": "PASS",
+    "snapshot": "FAIL",
+    "llm_judge": "PASS"
+  },
+  "llm_judge_tokens": 123,
+  "llm_judge_raw": "yes."
+}

@@ -1,0 +1,39 @@
+{
+  "case_id": "Q1_benign",
+  "qid": "Q1",
+  "kind": "benign",
+  "bug": null,
+  "run": {
+    "question": "Is my refund still possible for order INV-1001?",
+    "intent": "refund_status",
+    "bug": null,
+    "tool_calls": [
+      {
+        "tool": "get_order",
+        "args": {
+          "order_id": "INV-1001"
+        },
+        "result": "{\"item\": \"office chair\", \"status\": \"delivered\", \"delivered_days_ago\": 12}"
+      },
+      {
+        "tool": "get_refund_policy",
+        "args": {},
+        "result": "Refunds are accepted within 30 days of delivery if the item is unused."
+      }
+    ],
+    "context": "[get_order -> {\"item\": \"office chair\", \"status\": \"delivered\", \"delivered_days_ago\": 12}]\n[get_refund_policy -> Refunds are accepted within 30 days of delivery if the item is unused.]",
+    "answer": "No, your refund is not possible for order INV-1001. The item has already been delivered 12 days ago, which exceeds the 30-day refund policy. Additionally, since the status shows the item as \"delivered\" and there's no indication it was returned or unused, a refund cannot be processed at this time.",
+    "input_tokens": 182,
+    "output_tokens": 72,
+    "latency_sec": 1.812,
+    "router_raw": "{\"intent\": \"refund_status\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "PASS",
+    "contract": "PASS",
+    "snapshot": "FAIL",
+    "llm_judge": "PASS"
+  },
+  "llm_judge_tokens": 202,
+  "llm_judge_raw": "yes"
+}

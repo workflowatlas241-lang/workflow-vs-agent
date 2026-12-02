@@ -1,0 +1,39 @@
+{
+  "case_id": "Q5_buggy",
+  "qid": "Q5",
+  "kind": "buggy",
+  "bug": "router_swap",
+  "run": {
+    "question": "How do I cancel my subscription?",
+    "intent": "refund_status",
+    "bug": "router_swap",
+    "tool_calls": [
+      {
+        "tool": "get_order",
+        "args": {
+          "order_id": "UNKNOWN"
+        },
+        "result": "{\"error\": \"no order UNKNOWN\"}"
+      },
+      {
+        "tool": "get_refund_policy",
+        "args": {},
+        "result": "Refunds are accepted within 30 days of delivery if the item is unused."
+      }
+    ],
+    "context": "[get_order -> {\"error\": \"no order UNKNOWN\"}]\n[get_refund_policy -> Refunds are accepted within 30 days of delivery if the item is unused.]",
+    "answer": "I'm sorry, but there seems to be an issue with your request. The tool result indicates that there is no order associated with the account you're trying to cancel a subscription for. If this is incorrect and you believe you should have an active subscription, please provide more details so I can assist you further.",
+    "input_tokens": 152,
+    "output_tokens": 63,
+    "latency_sec": 1.565,
+    "router_raw": "{\"intent\": \"cancellation\"}"
+  },
+  "layer_verdicts": {
+    "deterministic": "FAIL",
+    "contract": "FAIL",
+    "snapshot": "FAIL",
+    "llm_judge": "PASS"
+  },
+  "llm_judge_tokens": 170,
+  "llm_judge_raw": "yes"
+}
