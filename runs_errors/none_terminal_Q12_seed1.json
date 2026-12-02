@@ -1,8 +1,8 @@
 {
-  "answer": "I'm sorry, but I need the customer id to look into your recent charges. Please provide it so I can assist you further.",
+  "answer": "I'm sorry, but I need the customer id to look into your recent charges.",
   "calls": 1,
-  "itok": 68,
-  "otok": 28,
+  "itok": 71,
+  "otok": 18,
   "seed": 1,
   "question_id": "Q12",
   "arm": "none",
@@ -10,5 +10,5 @@
   "question": "Look into the recent charges on my account C-42",
   "outcome": "wrong",
   "recovered": false,
-  "wall_sec": 0.86
+  "wall_sec": 0.47
 }

@@ -1,7 +1,7 @@
 {
   "answer": "(gave up after retries)",
   "calls": 3,
-  "itok": 213,
+  "itok": 222,
   "otok": 33,
   "seed": 2,
   "question_id": "Q10",
@@ -10,5 +10,5 @@
   "question": "My invoice for C-42 shows two charges but I only ordered once",
   "outcome": "wrong",
   "recovered": false,
-  "wall_sec": 1.46
+  "wall_sec": 1.22
 }

@@ -1,14 +1,14 @@
 {
-  "answer": "I need the customer id to answer your question.",
-  "calls": 1,
-  "itok": 77,
-  "otok": 11,
+  "answer": "No refund is possible for order INV-1002 as it was delivered 45 days ago, which exceeds the 30-day refund period specified in our policy.",
+  "calls": 2,
+  "itok": 166,
+  "otok": 44,
   "seed": 1,
   "question_id": "Q2",
   "arm": "classify",
   "failure_type": "terminal",
   "question": "Can I still get a refund for order INV-1002?",
-  "outcome": "wrong",
-  "recovered": false,
-  "wall_sec": 0.46
+  "outcome": "success",
+  "recovered": true,
+  "wall_sec": 1.2
 }

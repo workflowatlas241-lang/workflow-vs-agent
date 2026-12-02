@@ -10,5 +10,5 @@
   "question": "My invoice for C-42 shows two charges but I only ordered once",
   "outcome": "wrong",
   "recovered": false,
-  "wall_sec": 1.41
+  "wall_sec": 1.69
 }

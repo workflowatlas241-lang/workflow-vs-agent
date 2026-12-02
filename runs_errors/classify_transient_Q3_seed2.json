@@ -10,5 +10,5 @@
   "question": "Where is my order ORD-2002?",
   "outcome": "success",
   "recovered": true,
-  "wall_sec": 1.75
+  "wall_sec": 1.6
 }

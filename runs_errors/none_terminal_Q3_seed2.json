@@ -1,8 +1,8 @@
 {
-  "answer": "I'm sorry, but I need the customer id to assist with your order status. Please provide it so I can look up your order for you.",
+  "answer": "I need the customer id to assist with your order status.",
   "calls": 1,
-  "itok": 64,
-  "otok": 31,
+  "itok": 69,
+  "otok": 13,
   "seed": 2,
   "question_id": "Q3",
   "arm": "none",
@@ -10,5 +10,5 @@
   "question": "Where is my order ORD-2002?",
   "outcome": "wrong",
   "recovered": false,
-  "wall_sec": 0.68
+  "wall_sec": 0.41
 }

@@ -1,8 +1,8 @@
 {
-  "answer": "I need the customer id to answer your question.",
-  "calls": 1,
-  "itok": 77,
-  "otok": 11,
+  "answer": "(gave up after retries)",
+  "calls": 3,
+  "itok": 219,
+  "otok": 33,
   "seed": 1,
   "question_id": "Q1",
   "arm": "backoff",
@@ -10,5 +10,5 @@
   "question": "Can I still get a refund for order INV-1001?",
   "outcome": "wrong",
   "recovered": false,
-  "wall_sec": 0.5
+  "wall_sec": 8.16
 }

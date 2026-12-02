@@ -1,7 +1,7 @@
 {
   "answer": "I need the customer id to assist you further.",
   "calls": 1,
-  "itok": 71,
+  "itok": 74,
   "otok": 11,
   "seed": 1,
   "question_id": "Q10",
@@ -10,5 +10,5 @@
   "question": "My invoice for C-42 shows two charges but I only ordered once",
   "outcome": "wrong",
   "recovered": false,
-  "wall_sec": 0.85
+  "wall_sec": 0.43
 }

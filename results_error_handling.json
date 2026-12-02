@@ -2,8 +2,7 @@
   "model": "qwen2.5-coder:7b",
   "seeds": 3,
   "dataset_sha256_16": "7b10cefd49c1d549",
-  "generated_at": "2026-12-02T17:29:57",
-  "recomputed_from_transcripts": true,
+  "generated_at": "2026-12-02T18:06:48",
   "summary": {
     "none_transient": {
       "runs": 36,
@@ -13,53 +12,53 @@
       "avg_model_calls": 0
     },
     "none_terminal": {
-      "runs": 30,
+      "runs": 27,
       "recovered": 0,
       "recovery_rate_pct": 0.0,
-      "avg_tokens": 89.7,
+      "avg_tokens": 88.2,
       "avg_model_calls": 1
     },
     "fixed_transient": {
       "runs": 36,
-      "recovered": 24,
-      "recovery_rate_pct": 66.7,
-      "avg_tokens": 122.1,
+      "recovered": 26,
+      "recovery_rate_pct": 72.2,
+      "avg_tokens": 122.8,
       "avg_model_calls": 1
     },
     "fixed_terminal": {
-      "runs": 30,
+      "runs": 27,
       "recovered": 0,
       "recovery_rate_pct": 0.0,
-      "avg_tokens": 234.9,
-      "avg_model_calls": 2.6
+      "avg_tokens": 263.3,
+      "avg_model_calls": 3
     },
     "backoff_transient": {
       "runs": 36,
-      "recovered": 26,
-      "recovery_rate_pct": 72.2,
-      "avg_tokens": 123.6,
+      "recovered": 27,
+      "recovery_rate_pct": 75.0,
+      "avg_tokens": 123.7,
       "avg_model_calls": 1
     },
     "backoff_terminal": {
-      "runs": 30,
+      "runs": 27,
       "recovered": 0,
       "recovery_rate_pct": 0.0,
-      "avg_tokens": 234.2,
-      "avg_model_calls": 2.6
+      "avg_tokens": 263.3,
+      "avg_model_calls": 3
     },
     "classify_transient": {
       "runs": 36,
-      "recovered": 26,
-      "recovery_rate_pct": 72.2,
-      "avg_tokens": 123.6,
+      "recovered": 27,
+      "recovery_rate_pct": 75.0,
+      "avg_tokens": 123.7,
       "avg_model_calls": 1
     },
     "classify_terminal": {
-      "runs": 30,
-      "recovered": 17,
-      "recovery_rate_pct": 56.7,
-      "avg_tokens": 178.5,
-      "avg_model_calls": 1.83
+      "runs": 27,
+      "recovered": 24,
+      "recovery_rate_pct": 88.9,
+      "avg_tokens": 206.1,
+      "avg_model_calls": 2
     }
   }
 }

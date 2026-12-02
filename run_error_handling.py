@@ -83,8 +83,14 @@ def ollama_chat(messages, seed=1):
     return out, out.get("prompt_eval_count", 0), out.get("eval_count", 0)
 
 
-def lookup(question, transient_armed=False, attempt=1):
-    """The 'tool'. transient_armed -> a ONE-SHOT timeout on attempt 1 (retry succeeds)."""
+def lookup(question, transient_armed=False, terminal_armed=False, attempt=1):
+    """The 'tool'. Fault flags (chaos-engineering style, explicit, not heuristic):
+    - transient_armed -> a ONE-SHOT timeout on attempt 1 (retry succeeds).
+    - terminal_armed  -> the id-extractor dropped the id, so lookup fails on EVERY
+      attempt with 'missing customer id' until the input itself is corrected.
+    """
+    if terminal_armed:
+        raise TerminalError("missing customer id (extractor dropped the id)")
     if transient_armed and attempt == 1:
         raise TransientError("upstream timeout (HTTP 504)")
     ids = ID_RE.findall(question)
@@ -97,11 +103,6 @@ def lookup(question, transient_armed=False, attempt=1):
     if not parts:
         raise TerminalError("no_data_for_query")
     return "\n".join(parts)
-
-
-def strip_id(question):
-    """Simulate the buggy extractor that drops the customer id (terminal failure)."""
-    return ID_RE.sub("XXX", question)
 
 
 def generate(question, seed, context):
@@ -141,11 +142,11 @@ def answer_with_context(question, context):
 
 # ---- the four arms ----------------------------------------------------------
 
-def arm_none(question, seed, transient_armed=False):
+def arm_none(question, seed, transient_armed=False, terminal_armed=False):
     """No retry. First lookup error ends the run."""
     calls = itok = otok = 0
     try:
-        ctx = lookup(question, transient_armed=transient_armed, attempt=1)
+        ctx = lookup(question, transient_armed=transient_armed, terminal_armed=terminal_armed, attempt=1)
     except TransientError:
         return {"answer": "(timeout — no answer)", "calls": 0, "itok": 0, "otok": 0}
     except TerminalError:
@@ -156,13 +157,13 @@ def arm_none(question, seed, transient_armed=False):
     return {"answer": ans, "calls": 1, "itok": it, "otok": ot}
 
 
-def arm_fixed(question, seed, transient_armed=False, max_retries=2):
+def arm_fixed(question, seed, transient_armed=False, terminal_armed=False, max_retries=2):
     """Blind re-send of the same call, up to max_retries."""
     itok = otok = 0
     calls = 0
     for attempt in range(1, 1 + max_retries + 1):
         try:
-            ctx = lookup(question, transient_armed=transient_armed, attempt=attempt)
+            ctx = lookup(question, transient_armed=transient_armed, terminal_armed=terminal_armed, attempt=attempt)
         except TransientError:
             continue  # retry the same call
         except TerminalError:
@@ -176,13 +177,13 @@ def arm_fixed(question, seed, transient_armed=False, max_retries=2):
     return {"answer": "(gave up after retries)", "calls": calls, "itok": itok, "otok": otok}
 
 
-def arm_backoff(question, seed, transient_armed=False, max_retries=2):
+def arm_backoff(question, seed, transient_armed=False, terminal_armed=False, max_retries=2):
     """Exponential backoff + jitter, up to max_retries."""
     itok = otok = 0
     calls = 0
     for attempt in range(1, 1 + max_retries + 1):
         try:
-            ctx = lookup(question, transient_armed=transient_armed, attempt=attempt)
+            ctx = lookup(question, transient_armed=transient_armed, terminal_armed=terminal_armed, attempt=attempt)
         except TransientError:
             time.sleep(0.5 * (2 ** attempt))  # backoff
             continue
@@ -197,13 +198,13 @@ def arm_backoff(question, seed, transient_armed=False, max_retries=2):
     return {"answer": "(gave up after retries)", "calls": calls, "itok": itok, "otok": otok}
 
 
-def arm_classify(question, seed, original_question, transient_armed=False, max_retries=2):
+def arm_classify(question, seed, original_question, transient_armed=False, terminal_armed=False, max_retries=2):
     """Classify the error: transient -> retry same call; terminal -> re-extract id, then retry."""
     itok = otok = 0
     calls = 0
     for attempt in range(1, 1 + max_retries + 1):
         try:
-            ctx = lookup(question, transient_armed=transient_armed, attempt=attempt)
+            ctx = lookup(question, transient_armed=transient_armed, terminal_armed=terminal_armed, attempt=attempt)
         except TransientError:
             time.sleep(0.5 * (2 ** attempt))
             continue
@@ -292,25 +293,27 @@ def main():
         for q in questions:
             orig = q["question"]
             for ftype in ftypes:
-                # build the injected input for this failure type
+                # inject the fault via an explicit flag, never by mutating the input
                 if ftype == "terminal":
                     if not ID_RE.search(orig):
-                        continue  # policy questions have no id to strip; "missing id" is N/A
-                    question = strip_id(orig)  # extractor dropped the id
+                        continue  # policy questions have no id; the terminal fault is N/A
+                    question = orig  # keep the id; the fault is injected via the flag
                     transient_armed = False
+                    terminal_armed = True
                 else:
                     question = orig
                     transient_armed = True  # first lookup times out
+                    terminal_armed = False
                 for arm in arms:
                     t0 = time.time()
                     if arm == "none":
-                        run = arm_none(question, seed, transient_armed=transient_armed)
+                        run = arm_none(question, seed, transient_armed=transient_armed, terminal_armed=terminal_armed)
                     elif arm == "fixed":
-                        run = arm_fixed(question, seed, transient_armed=transient_armed)
+                        run = arm_fixed(question, seed, transient_armed=transient_armed, terminal_armed=terminal_armed)
                     elif arm == "backoff":
-                        run = arm_backoff(question, seed, transient_armed=transient_armed)
+                        run = arm_backoff(question, seed, transient_armed=transient_armed, terminal_armed=terminal_armed)
                     else:
-                        run = arm_classify(question, seed, orig, transient_armed=transient_armed)
+                        run = arm_classify(question, seed, orig, transient_armed=transient_armed, terminal_armed=terminal_armed)
                     outcome = grade(run["answer"], q)
                     rec = outcome == "success"
                     run.update({"seed": seed, "question_id": q["id"], "arm": arm,

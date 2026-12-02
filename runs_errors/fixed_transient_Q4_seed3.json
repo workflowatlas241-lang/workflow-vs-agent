@@ -10,5 +10,5 @@
   "question": "Has my order ORD-2003 been delivered?",
   "outcome": "success",
   "recovered": true,
-  "wall_sec": 0.68
+  "wall_sec": 0.65
 }

@@ -10,5 +10,5 @@
   "question": "I want to return a chair I bought",
   "outcome": "wrong",
   "recovered": false,
-  "wall_sec": 0.6
+  "wall_sec": 0.5
 }
