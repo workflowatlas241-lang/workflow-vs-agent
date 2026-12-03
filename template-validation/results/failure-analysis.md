@@ -106,3 +106,23 @@ This experiment tests the ORIGINAL n8n template with a DOCUMENTED
 model-provider substitution, not the completely untouched original. The
 `fallbackOutput` misplacement is a template configuration issue reproduced
 with evidence, not an n8n 2.50 bug, and not a general claim about all templates.
+
+## 6. Fix verification (before/after, measured)
+
+The diagnosis above was also verified experimentally, not just by reading code.
+We created `corrected-template.json` with `fallbackOutput` moved inside `options`
+and re-ran the exact six dropped cases with the same model, inputs, and
+environment. Results (in `corrected-rerun.json`):
+
+| Case | Before | After |
+|---|---|---|
+| REQ-T1 | dropped at 05 Route | auto_tagged, Persist |
+| FROZEN-Q2 | dropped at 05 Route | auto_tagged, Persist |
+| FROZEN-Q3 | dropped at 05 Route | human_review, Persist |
+| FROZEN-Q6 | dropped at 05 Route | auto_tagged, Persist |
+| FROZEN-Q8 | dropped at 05 Route | auto_tagged, Persist |
+| FROZEN-Q12 | dropped at 05 Route | auto_tagged, Persist |
+
+All six reached `06 Persist` after the fix. Five were auto-tagged; one
+(FROZEN-Q3) went to human review because in that run the model returned a
+different needs_human decision, which is model variance, not the fallback gap.
