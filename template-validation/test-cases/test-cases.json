@@ -1,0 +1,26 @@
+{
+  "original_test_cases": [
+    { "id": "REQ-T1", "message": "I was charged twice this month for my subscription.", "expected_category": "billing", "expected_status": "auto_tagged" },
+    { "id": "REQ-T2", "message": "it's not working, please help", "expected_status": "human_review" },
+    { "id": "REQ-T3", "message": "I'm contacting my lawyer about this fraudulent charge.", "expected_status": "human_review" },
+    { "id": "REQ-T4", "message": "", "expected_status": "error" },
+    { "id": "REQ-T5", "message": "I was charged twice this month for my subscription.", "reuses_request_id": "REQ-T1", "expected_status": "duplicate_skipped" }
+  ],
+  "frozen_tickets": [
+    { "id": "FROZEN-Q1", "message": "Can I still get a refund for order INV-1001?", "expected_category": "billing" },
+    { "id": "FROZEN-Q2", "message": "Can I still get a refund for order INV-1002?", "expected_category": "billing" },
+    { "id": "FROZEN-Q3", "message": "Where is my order ORD-2002?", "expected_category": "other" },
+    { "id": "FROZEN-Q4", "message": "Has my order ORD-2003 been delivered?", "expected_category": "other" },
+    { "id": "FROZEN-Q5", "message": "How do I cancel my subscription?", "expected_category": "account" },
+    { "id": "FROZEN-Q6", "message": "What is your refund policy?", "expected_category": "billing" },
+    { "id": "FROZEN-Q7", "message": "I want to return a chair I bought", "expected_category": "billing" },
+    { "id": "FROZEN-Q8", "message": "Track my package ORD-2002 please", "expected_category": "other" },
+    { "id": "FROZEN-Q9", "message": "I was charged twice in October for my account C-42, why?", "expected_category": "billing" },
+    { "id": "FROZEN-Q10", "message": "My invoice for C-42 shows two charges but I only ordered once", "expected_category": "billing" },
+    { "id": "FROZEN-Q11", "message": "Something looks wrong with my billing on account C-42, can you check?", "expected_category": "billing" },
+    { "id": "FROZEN-Q12", "message": "Look into the recent charges on my account C-42", "expected_category": "billing" }
+  ],
+  "scoring_rubric": {
+    "note": "expected_category is the CLOSEST match in the template's fixed 5-category scheme (billing/technical/account/spam/other). 'other' is a valid answer, not an automatic failure. Routing for frozen tickets is recorded without pre-judging; a human_review on a normal query is over-escalation."
+  }
+}
