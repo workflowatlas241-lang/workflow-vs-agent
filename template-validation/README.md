@@ -62,3 +62,13 @@ python run_validation.py
 
 The scripts use the n8n CLI (`import:workflow`, `execute --rawOutput`) so no
 n8n server or API key is required.
+
+## Source provenance
+
+- Original template: `checkpoint01_ticket_triage_v1_duplicate_queries.json`
+  from [Hafsa-Anwar65/AI-Support-Ticket-Triage](https://github.com/Hafsa-Anwar65/AI-Support-Ticket-Triage),
+  pinned at commit `efc059d1c9f050925092ebb1bee32a31fe359fc7` (2026-08-09, "Add files via upload").
+- `original-template.json` in this repo is byte-for-byte identical to the upstream
+  file at that commit (SHA256 `c449eb2f5745c7d580c4c3ad11b8f1f7402f9210eb927511a901031624a37d69`).
+- `modified-template.json` changes only the LLM provider (see modification-log.md).
+- `corrected-template.json` additionally moves `fallbackOutput` inside `options`.
