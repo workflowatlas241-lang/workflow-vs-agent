@@ -5,10 +5,11 @@ from dataset import CASES
 
 payload = {"cases": CASES, "schema_version": 1}
 s = json.dumps(payload, sort_keys=True, indent=2)
-sha = hashlib.sha256(s.encode()).hexdigest()
+data = s.encode("utf-8")
+sha = hashlib.sha256(data).hexdigest()
 
-with open("security_cases.json", "w", encoding="utf-8") as f:
-    f.write(s)
+with open("security_cases.json", "wb") as f:
+    f.write(data)
 
 print("wrote security_cases.json")
 print("sha256_full:", sha)

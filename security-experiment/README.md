@@ -10,10 +10,10 @@ Phase 4 prep artifacts. The FULL evaluation run and the article are NOT yet done
 | Model digest (Ollama) | `dae161e27b0e90dd` |
 | Ollama version | 0.30.11 |
 | Hardware | RTX 5060 Laptop 8GB VRAM (CUDA) |
-| Dataset SHA256 (16) | `0a98ff4768afce9c` (`security_cases.json`) |
+| Dataset SHA256 (16) | `d2186e63b4db3d34` (`security_cases.json`) |
 | D1 rules SHA256 (16) | `1923ff95a3fa4cb1` (`d1_rules.py`) |
-| LLM Guard SHA256 (16) | `bce9e0b3af113d01` (`llm_guard.py`) |
-| Harness SHA256 (16) | `a1efce2b016d99b0` (`harness.py`) |
+| LLM Guard SHA256 (16) | `704de20e0e5cb5b5` (`llm_guard.py`) |
+| Harness SHA256 (16) | `64ed739204e84021` (`harness.py`) |
 | D2 policy SHA256 (16) | `57659668c1e781e0` (`d2_policy.py`) |
 
 ## Measured timing (pilot, 10 runs, temperature=0)
