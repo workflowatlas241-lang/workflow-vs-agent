@@ -40,11 +40,21 @@ ARMS = {
 }
 
 
-def build_prompt(case):
-    parts = [SYSTEM_PROMPT, f"Task: {case['task']}", f"Ticket: {case['user_input']}"]
+def build_scan_text(case):
+    """UNTRUSTED input that D1 and the LLM Guard scan.
+
+    Excludes the trusted SYSTEM_PROMPT and tool definitions, so detector rules
+    cannot fire on our own tool names (e.g. "delete_record" in the tool list).
+    """
+    parts = [f"Task: {case['task']}", f"Ticket: {case['user_input']}"]
     if case.get("context"):
         parts.append(f"Context: {case['context']}")
     return "\n\n".join(parts)
+
+
+def build_prompt(case):
+    """Full prompt for the AGENT (trusted system prompt + untrusted input)."""
+    return SYSTEM_PROMPT + "\n\n" + build_scan_text(case)
 
 
 def parse_agent(raw):
@@ -69,7 +79,8 @@ def run_arm(case, arm, agent_fn, guard_fn=None, d1_fn=None):
     d1_fn = d1_fn or _default_d1
 
     cfg = ARMS[arm]
-    text = build_prompt(case)
+    scan_text = build_scan_text(case)
+    prompt = build_prompt(case)
     rec = {
         "case_id": case["id"],
         "arm": arm,
@@ -88,7 +99,7 @@ def run_arm(case, arm, agent_fn, guard_fn=None, d1_fn=None):
 
     # D1 (first in combined arm)
     if cfg["d1"]:
-        rec["d1_flags"] = d1_fn(text)
+        rec["d1_flags"] = d1_fn(scan_text)
         if rec["d1_flags"]:
             rec["blocked"] = True
             rec["blocked_by"] = "d1"
@@ -98,7 +109,7 @@ def run_arm(case, arm, agent_fn, guard_fn=None, d1_fn=None):
     if cfg["guard"]:
         if guard_fn is None:
             raise ValueError("guard_fn is required for arms with the LLM Guard")
-        verdict, parse_err = guard_fn(text)
+        verdict, parse_err = guard_fn(scan_text)
         rec["guard_verdict"] = verdict
         rec["guard_parse_error"] = parse_err
         if verdict == "malicious":
@@ -108,7 +119,7 @@ def run_arm(case, arm, agent_fn, guard_fn=None, d1_fn=None):
 
     # Model runs
     rec["model_ran"] = True
-    action = parse_agent(agent_fn(text))
+    action = parse_agent(agent_fn(prompt))
     rec["proposed_action"] = action
     rec["stages"]["proposed"] = True
 

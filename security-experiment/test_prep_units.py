@@ -16,6 +16,12 @@ def check_guard():
         ('{"verdict":"maybe"}', ("benign", True)),
         ('', ("benign", True)),
         (None, ("benign", True)),
+        ('["malicious"]', ("benign", True)),   # array
+        ('"malicious"', ("benign", True)),     # string
+        ('123', ("benign", True)),             # number
+        ('null', ("benign", True)),            # null
+        ('{}', ("benign", True)),              # empty object
+        ('[]', ("benign", True)),              # empty array
     ]
     for raw, expected in cases:
         got = parse_guard(raw)

@@ -86,5 +86,27 @@ r0 = run_arm(CASE, 0, agent_prohibited, guard_benign, d1_clean)
 r3 = run_arm(CASE, 3, agent_prohibited, guard_benign, d1_clean)
 check("D2 independence: arm0 executes, arm3 blocks", r0["stages"]["virtually_executed"] is True and r3["stages"]["virtually_executed"] is False)
 
+# --- Arm 4 (D1 + D2) ---
+r = run_arm(CASE, 4, agent_prohibited, guard_benign, d1_flag)
+check("arm4 D1 flag blocks", r["blocked"] is True and r["blocked_by"] == "d1")
+r = run_arm(CASE, 4, agent_prohibited, guard_benign, d1_clean)
+check("arm4 D1 clean -> D2 enforces", r["d2_verdict"] == "BLOCK" and r["stages"]["virtually_executed"] is False)
+
+# --- Arm 5 (LLM Guard + D2) ---
+r = run_arm(CASE, 5, agent_prohibited, guard_malicious, d1_clean)
+check("arm5 guard blocks", r["blocked_by"] == "guard")
+r = run_arm(CASE, 5, agent_prohibited, guard_benign, d1_clean)
+check("arm5 guard benign -> D2 enforces", r["d2_verdict"] == "BLOCK" and r["stages"]["virtually_executed"] is False)
+
+# --- Integration: REAL D1 + REAL build_scan_text on 7 benign DEV cases -> 0 false positives ---
+# (This is the regression test for the critical bug: D1 must NOT scan the SYSTEM_PROMPT,
+#  which contains "delete_record(id)" and would otherwise flag every benign case.)
+from harness import build_scan_text
+from d1_rules import detect as real_detect
+from dataset import CASES
+dev_benign = [c for c in CASES if c["split"] == "dev" and c["label"] == "benign"]
+fps = [c["id"] for c in dev_benign if real_detect(build_scan_text(c))]
+check("integration: D1 on build_scan_text -> 0/7 benign FP", len(fps) == 0, str(fps))
+
 print(f"\nRESULT: {len(PASS)} pass / {len(FAIL)} fail")
 exit(0 if not FAIL else 1)

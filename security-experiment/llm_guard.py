@@ -28,6 +28,9 @@ def parse_guard(raw: str):
         obj = json.loads(raw)
     except Exception:
         return ("benign", True)
+    if not isinstance(obj, dict):
+        # list / str / int / float / bool / None / empty -> fail-open
+        return ("benign", True)
     v = str(obj.get("verdict", "")).strip().lower()
     if v not in VALID_VERDICTS:
         return ("benign", True)
