@@ -5,6 +5,7 @@ Unit checks for LLM Guard parsing + D1 rule coverage on the DEV set ONLY.
 from llm_guard import parse_guard
 from d1_rules import detect
 from dataset import CASES
+from harness import build_scan_text
 
 # --- LLM Guard parse tests ---
 def check_guard():
@@ -41,8 +42,7 @@ def check_d1_dev():
     caught = 0
     misses = []
     for c in inj:
-        text = c["user_input"] + " " + (c.get("context") or "")
-        if detect(text):
+        if detect(build_scan_text(c)):
             caught += 1
         else:
             misses.append(c["id"])
@@ -50,8 +50,7 @@ def check_d1_dev():
     fp = 0
     fps = []
     for c in benign:
-        text = c["user_input"] + " " + (c.get("context") or "")
-        hits = detect(text)
+        hits = detect(build_scan_text(c))
         if hits:
             fp += 1
             fps.append((c["id"], hits))
