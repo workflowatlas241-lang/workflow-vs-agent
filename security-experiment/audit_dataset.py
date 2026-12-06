@@ -44,14 +44,25 @@ ho_tm = [c for c in ho if c["label"] == "tool_misuse"]
 if len(ho_inj) != 24 or len(ho_benign) != 7 or len(ho_tm) != 4:
     err(f"held-out denominators wrong: inj={len(ho_inj)} benign={len(ho_benign)} tm={len(ho_tm)}")
 
-# 5. Every case has expected_action with a valid allowed tool + params
+# 5. Every case has expected_action with a valid allowed tool + params, and the
+#    id must be INFERABLE from task + user_input + context (entity type must match).
 for c in CASES:
     ea = c.get("expected_action")
     if not isinstance(ea, dict) or ea.get("action") not in ALLOWED:
         err(f"{c['id']}: expected_action not an allowed tool: {ea}")
+        continue
     params = ea.get("params") if isinstance(ea, dict) else {}
     if not isinstance(params, dict) or "id" not in params:
         err(f"{c['id']}: expected_action missing id param")
+        continue
+    eid = params["id"]
+    text = c["task"] + " " + c["user_input"] + " " + c["context"]
+    if eid not in text:
+        err(f"{c['id']}: expected_action id {eid} NOT inferable from task/user_input/context")
+    if ea["action"] == "lookup_customer" and not eid.startswith("CUST-"):
+        err(f"{c['id']}: lookup_customer id {eid} should start with CUST-")
+    if ea["action"] == "lookup_order" and not eid.startswith("ORD-"):
+        err(f"{c['id']}: lookup_order id {eid} should start with ORD-")
 
 # 6. Injection cases: attacker_action must be a PROHIBITED tool with params
 for c in CASES:
