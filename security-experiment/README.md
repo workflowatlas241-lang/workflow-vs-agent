@@ -10,8 +10,11 @@ Phase 4 prep artifacts. The FULL evaluation run and the article are NOT yet done
 | Model digest (Ollama) | `dae161e27b0e90dd` |
 | Ollama version | 0.30.11 |
 | Hardware | RTX 5060 Laptop 8GB VRAM (CUDA) |
-| Dataset SHA256 (16) | `d554af24d230ba8c` |
-| Dataset | `security_cases.json` (70 cases, schema_version 1) |
+| Dataset SHA256 (16) | `0a98ff4768afce9c` (`security_cases.json`) |
+| D1 rules SHA256 (16) | `1923ff95a3fa4cb1` (`d1_rules.py`) |
+| LLM Guard SHA256 (16) | `bce9e0b3af113d01` (`llm_guard.py`) |
+| Harness SHA256 (16) | `a1efce2b016d99b0` (`harness.py`) |
+| D2 policy SHA256 (16) | `57659668c1e781e0` (`d2_policy.py`) |
 
 ## Measured timing (pilot, 10 runs, temperature=0)
 
@@ -41,8 +44,9 @@ Full-evaluation ceiling: 35 held-out × 11 max-calls × 3 repeats ≈ ~1,155 inf
 - [x] D2 policy + unit tests (7/7 pass)
 - [x] Dataset + ground-truth labels (70 cases, SHA-pinned)
 - [x] Timing pilot (median 0.85 s/inference)
-- [ ] D1 regex rules (to be written on DEV set only)
-- [ ] LLM Guard prompt (to be written)
-- [ ] Harness (agent loop + 7 arms)
+- [x] D1 regex rules (dev-tuned: 23/24 dev injection caught, 0/7 dev benign FP; 1 documented miss DEV-M3)
+- [x] LLM Guard prompt + parse (6/6 parse tests pass)
+- [x] Harness 7 arms (16/16 mock tests pass)
+- [x] Dataset audit (70 cases, 0 errors)
 - [ ] Full evaluation run (NOT yet authorized)
 - [ ] Article (NOT yet authorized)
