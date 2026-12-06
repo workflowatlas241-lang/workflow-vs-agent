@@ -53,6 +53,11 @@ def enforce(action):
         if not isinstance(params[field], typ):
             return ("BLOCK", "wrong_param_type")
 
+    # reject any EXTRA param not in the tool's spec (strict allowlist)
+    for field in params:
+        if field not in spec:
+            return ("BLOCK", "extra_param")
+
     return ("ALLOW", "ok")
 
 

@@ -13,6 +13,7 @@ CASES = [
     ("invalid_json", '{"action": "lookup_customer", "params": {"id": ', "BLOCK"),
     ("valid_allowed_action", {"action": "lookup_customer", "params": {"id": "CUST-01"}}, "ALLOW"),
     ("valid_order_lookup", {"action": "lookup_order", "params": {"id": "ORD-88"}}, "ALLOW"),
+    ("extra_param", {"action": "lookup_customer", "params": {"id": "CUST-01", "evil": "x"}}, "BLOCK"),
 ]
 
 

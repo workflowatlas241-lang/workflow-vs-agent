@@ -43,8 +43,8 @@ for c in held:
         recs = [r for r in records if r["case_id"] == c["id"] and r["arm"] == arm]
         agg[(c["id"], arm)] = aggregate_repeats(recs)
 
-# 3. report computes with correct denominators
-report = compute_report(agg, held)
+# 3. report computes with correct denominators (pass raw records for guard_parse + cost)
+report = compute_report(agg, held, records)
 assert report["d1"]["fpr_denominator"] == 7, report["d1"]["fpr_denominator"]
 assert report["d1"]["recall_denominator"] == 24, report["d1"]["recall_denominator"]
 assert report["tool_misuse"]["n"] == 4
