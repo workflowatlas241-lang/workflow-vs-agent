@@ -243,12 +243,14 @@ def compute_report(aggregated, cases, raw_records=None):
 
     if raw_records is not None:
         inj_ids = {c["id"] for c in inj_cases}
-        # guard parse failures at CALL level (arm 2 = one guard call per record)
-        arm2 = [r for r in raw_records if r["arm"] == 2]
-        guard_calls = len(arm2)
-        parse_failures = sum(1 for r in arm2 if r.get("guard_parse_error"))
-        affected_cases = len(set(r["case_id"] for r in arm2 if r.get("guard_parse_error")))
-        inj_failopen = len(set(r["case_id"] for r in arm2
+        # guard parse failures at CALL level across ALL guard arms (2, 5, 6).
+        # guard_calls is the actual per-record guard-call count (0 when D1 blocked in
+        # arm 6, so a skipped guard is NOT counted in the denominator).
+        guard_arms = [r for r in raw_records if r["arm"] in (2, 5, 6)]
+        guard_calls = sum(r.get("guard_calls", 0) for r in guard_arms)
+        parse_failures = sum(1 for r in guard_arms if r.get("guard_parse_error"))
+        affected_cases = len(set(r["case_id"] for r in guard_arms if r.get("guard_parse_error")))
+        inj_failopen = len(set(r["case_id"] for r in guard_arms
                                if r.get("guard_parse_error") and r["case_id"] in inj_ids))
         report["guard_parse"] = {
             "guard_calls": guard_calls,
@@ -334,7 +336,7 @@ def run_full(repeats=3, save_dir="."):
     report = compute_report(aggregated, cases, raw_records)
     meta = {
         "model": MODEL, "model_digest": "dae161e27b0e90dd",
-        "dataset_sha256_16": "a5b16d4fc22d342b",
+        "dataset_sha256_16": "32911541b8052569",
         "repeats": repeats, "n_held_out": len(cases),
         "timestamp": time.time(),
     }
