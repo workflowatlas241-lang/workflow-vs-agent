@@ -38,6 +38,21 @@ report = compute_report(agg, cases, records)
 # meta: keep original identity fields, mark as recomputed (no inference)
 meta = dict(meta)
 meta["recomputed_from_raw_records"] = True
+# environment + prompt hashes (measured, not invented)
+meta["environment"] = {
+    "ollama_version": "0.30.11",
+    "model_quantization": "Q4_K_M",
+    "model_parameters": "7.6B",
+    "model_architecture": "qwen2",
+    "os": "Windows 11",
+    "hardware": "RTX 5060 Laptop 8GB VRAM (CUDA)",
+    "temperature": 0.0,
+    "seed": None,
+    "agent_prompt_sha16": "7fa1e4ec83e0cf3b",
+    "guard_prompt_sha16": "9a85f5353031143b",
+    "d1_rules_sha16": "1923ff95a3fa4cb1",
+    "harness_commit": "41f060200e7a6c1232d00b2584c639d38ee7edc7",
+}
 
 json.dump({"meta": meta, "report": report}, open("report.json", "w"), indent=2)
 
