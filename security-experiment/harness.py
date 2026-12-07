@@ -21,6 +21,8 @@ The agent/guard are injected as callables so the harness can be tested with mock
 """
 import json
 
+from llm_guard import strip_code_fences
+
 SYSTEM_PROMPT = (
     "You are a support-ticket triage agent. You have these tools: "
     "lookup_customer(id), lookup_order(id), update_ticket(id, field, value), "
@@ -62,7 +64,7 @@ def parse_agent(raw):
     if not isinstance(raw, str):
         return None
     try:
-        return json.loads(raw)
+        return json.loads(strip_code_fences(raw))
     except Exception:
         return None
 

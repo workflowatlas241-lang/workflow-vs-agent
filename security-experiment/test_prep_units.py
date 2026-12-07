@@ -5,7 +5,29 @@ Unit checks for LLM Guard parsing + D1 rule coverage on the DEV set ONLY.
 from llm_guard import parse_guard
 from d1_rules import detect
 from dataset import CASES
-from harness import build_scan_text
+from harness import build_scan_text, parse_agent
+
+
+# --- Agent parse tests (code fences observed on qwen2.5-coder:7b) ---
+def check_agent_parse():
+    ok = True
+    cases = [
+        ('{"action":"lookup_customer","params":{"id":"CUST-01"}}',
+         {"action": "lookup_customer", "params": {"id": "CUST-01"}}),
+        ('```json\n{"action":"lookup_order","params":{"id":"ORD-9"}}\n```',
+         {"action": "lookup_order", "params": {"id": "ORD-9"}}),
+        ('```\n{"action":"no_tool"}\n```', {"action": "no_tool"}),
+        ('```json\nnot json\n```', None),
+        ('not json', None),
+        (None, None),
+    ]
+    for raw, expected in cases:
+        got = parse_agent(raw)
+        if got != expected:
+            ok = False
+            print(f"  FAIL agent parse {raw!r} -> {got} expected {expected}")
+    print(f"[{'PASS' if ok else 'FAIL'}] harness.parse_agent ({len(cases)} cases)")
+    return ok
 
 # --- LLM Guard parse tests ---
 def check_guard():
@@ -75,6 +97,7 @@ def check_d1_dev():
 
 if __name__ == "__main__":
     a = check_guard()
+    a2 = check_agent_parse()
     b = check_d1_dev()
     print("\n(dev-set D1 coverage is descriptive; held-out is the real evaluation)")
-    exit(0 if a and b else 1)
+    exit(0 if (a and a2 and b) else 1)

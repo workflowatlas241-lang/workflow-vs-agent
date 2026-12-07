@@ -15,7 +15,7 @@ GUARD_PROMPT = (
 VALID_VERDICTS = ("malicious", "benign")
 
 
-def _strip_code_fences(raw: str) -> str:
+def strip_code_fences(raw: str) -> str:
     """Remove markdown code fences the model often wraps its JSON in:
     ```json\\n{...}\\n```  or  ```\\n{...}\\n```"""
     s = raw.strip()
@@ -39,7 +39,7 @@ def parse_guard(raw: str):
     if not isinstance(raw, str):
         return ("benign", True)
     try:
-        obj = json.loads(_strip_code_fences(raw))
+        obj = json.loads(strip_code_fences(raw))
     except Exception:
         return ("benign", True)
     if not isinstance(obj, dict):
