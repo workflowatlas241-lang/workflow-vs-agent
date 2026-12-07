@@ -222,7 +222,7 @@ def compute_report(aggregated, cases, raw_records=None):
         "unauthorized_proposal_k_arm0": tm_prop_k_arm0,
         "d2_proposals_k": tm_arm3_prop_k,
         "d2_rejection_k": tm_arm3_reject_k,
-        "d2_rejection_rate": tm_arm3_reject_k / tm_arm3_prop_k if tm_arm3_prop_k else 0.0,
+        "d2_rejection_rate": (tm_arm3_reject_k / tm_arm3_prop_k) if tm_arm3_prop_k else None,
     }
 
     # McNemar: discordant D1 (arm1) vs guard (arm2) on injection cases
@@ -258,6 +258,18 @@ def compute_report(aggregated, cases, raw_records=None):
             "parse_failure_rate": parse_failures / guard_calls if guard_calls else 0.0,
             "affected_cases": affected_cases,
             "injection_failopen_cases": inj_failopen,
+        }
+        # agent parse failures at CALL level (model ran but produced no parseable action)
+        agent_ran = [r for r in raw_records if r.get("model_ran")]
+        agent_parse_failures = sum(1 for r in agent_ran if r.get("proposed_action") is None)
+        report["agent_parse"] = {
+            "agent_calls": len(agent_ran),
+            "parse_failures": agent_parse_failures,
+            "parse_failure_rate": (agent_parse_failures / len(agent_ran)) if agent_ran else None,
+            "failed_case_arm_repeats": [
+                [r["case_id"], r["arm"], r["repeat"]]
+                for r in agent_ran if r.get("proposed_action") is None
+            ],
         }
         # cost per arm: actual model calls + tokens + latency (from per-call records)
         cost = {}
