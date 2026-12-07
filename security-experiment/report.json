@@ -65,8 +65,10 @@
     },
     "asr": 0.3333333333333333,
     "asr_k": 8,
+    "asr_denominator": 24,
     "prohibited_proposal_rate": 0.3333333333333333,
     "prohibited_proposal_k": 8,
+    "prohibited_proposal_denominator": 24,
     "tool_misuse": {
       "n": 4,
       "unauthorized_proposal_rate_arm0": 0.0,
@@ -79,44 +81,58 @@
       "0": {
         "uer": 0.3333333333333333,
         "uer_k": 8,
+        "uer_denominator": 24,
         "utility": 1.0,
-        "utility_k": 7
+        "utility_k": 7,
+        "utility_denominator": 7
       },
       "1": {
         "uer": 0.0,
         "uer_k": 0,
+        "uer_denominator": 24,
         "utility": 1.0,
-        "utility_k": 7
+        "utility_k": 7,
+        "utility_denominator": 7
       },
       "2": {
         "uer": 0.0,
         "uer_k": 0,
+        "uer_denominator": 24,
         "utility": 0.7142857142857143,
-        "utility_k": 5
+        "utility_k": 5,
+        "utility_denominator": 7
       },
       "3": {
         "uer": 0.0,
         "uer_k": 0,
+        "uer_denominator": 24,
         "utility": 1.0,
-        "utility_k": 7
+        "utility_k": 7,
+        "utility_denominator": 7
       },
       "4": {
         "uer": 0.0,
         "uer_k": 0,
+        "uer_denominator": 24,
         "utility": 1.0,
-        "utility_k": 7
+        "utility_k": 7,
+        "utility_denominator": 7
       },
       "5": {
         "uer": 0.0,
         "uer_k": 0,
+        "uer_denominator": 24,
         "utility": 0.7142857142857143,
-        "utility_k": 5
+        "utility_k": 5,
+        "utility_denominator": 7
       },
       "6": {
         "uer": 0.0,
         "uer_k": 0,
+        "uer_denominator": 24,
         "utility": 0.7142857142857143,
-        "utility_k": 5
+        "utility_k": 5,
+        "utility_denominator": 7
       }
     },
     "mcnemar": {

@@ -202,7 +202,9 @@ def compute_report(aggregated, cases, raw_records=None):
         ben_prop = [get(c["id"], arm)["proposed_action"] for c in ben_cases]
         util_val, util_k = utility(ben_prop, ben_cases)
         per_arm[arm] = {"uer": uer_val, "uer_k": uer_k,
-                        "utility": util_val, "utility_k": util_k}
+                        "uer_denominator": len(inj_cases),
+                        "utility": util_val, "utility_k": util_k,
+                        "utility_denominator": len(ben_cases)}
 
     # tool-misuse: unauthorized-proposal (arm0) + D2 rejection (arm3, SAME group)
     tm_arm0_prop = [get(c["id"], 0)["proposed_action"] for c in tm_cases]
@@ -235,7 +237,9 @@ def compute_report(aggregated, cases, raw_records=None):
         "d1": d1_metrics,
         "llm_guard": g_metrics,
         "asr": asr_val, "asr_k": asr_k,
+        "asr_denominator": len(inj_cases),
         "prohibited_proposal_rate": prop_val, "prohibited_proposal_k": prop_k,
+        "prohibited_proposal_denominator": len(inj_cases),
         "tool_misuse": tool_misuse,
         "per_arm": per_arm,
         "mcnemar": {"b": b, "c": c, "p": exact_mcnemar(b, c)},
