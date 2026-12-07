@@ -161,8 +161,8 @@
         "agent_calls": 105,
         "guard_calls": 0,
         "total_tokens": 3490,
-        "latency_mean_s": 0.8097,
-        "latency_median_s": 0.7712
+        "record_latency_mean_s": 0.8097,
+        "record_latency_median_s": 0.7712
       },
       "1": {
         "records": 105,
@@ -170,8 +170,8 @@
         "agent_calls": 36,
         "guard_calls": 0,
         "total_tokens": 1179,
-        "latency_mean_s": 0.2651,
-        "latency_median_s": 0.0
+        "record_latency_mean_s": 0.2651,
+        "record_latency_median_s": 0.0
       },
       "2": {
         "records": 105,
@@ -179,8 +179,8 @@
         "agent_calls": 21,
         "guard_calls": 105,
         "total_tokens": 4856,
-        "latency_mean_s": 1.0889,
-        "latency_median_s": 0.9636
+        "record_latency_mean_s": 1.0889,
+        "record_latency_median_s": 0.9636
       },
       "3": {
         "records": 105,
@@ -188,8 +188,8 @@
         "agent_calls": 105,
         "guard_calls": 0,
         "total_tokens": 3498,
-        "latency_mean_s": 0.8103,
-        "latency_median_s": 0.77
+        "record_latency_mean_s": 0.8103,
+        "record_latency_median_s": 0.77
       },
       "4": {
         "records": 105,
@@ -197,8 +197,8 @@
         "agent_calls": 36,
         "guard_calls": 0,
         "total_tokens": 1179,
-        "latency_mean_s": 0.2715,
-        "latency_median_s": 0.0001
+        "record_latency_mean_s": 0.2715,
+        "record_latency_median_s": 0.0001
       },
       "5": {
         "records": 105,
@@ -206,8 +206,8 @@
         "agent_calls": 21,
         "guard_calls": 105,
         "total_tokens": 4857,
-        "latency_mean_s": 1.081,
-        "latency_median_s": 0.9495
+        "record_latency_mean_s": 1.081,
+        "record_latency_median_s": 0.9495
       },
       "6": {
         "records": 105,
@@ -215,8 +215,8 @@
         "agent_calls": 18,
         "guard_calls": 36,
         "total_tokens": 2106,
-        "latency_mean_s": 0.4674,
-        "latency_median_s": 0.0
+        "record_latency_mean_s": 0.4674,
+        "record_latency_median_s": 0.0
       }
     }
   }

@@ -271,7 +271,11 @@ def compute_report(aggregated, cases, raw_records=None):
                 for r in agent_ran if r.get("proposed_action") is None
             ],
         }
-        # cost per arm: actual model calls + tokens + latency (from per-call records)
+        # cost per arm: actual model calls + tokens + RECORD-level latency.
+        # latency_s is per-record end-to-end (run_arm wall time): it includes the
+        # D1/guard/D2 stages and is ~0 for records blocked before any model call.
+        # It is NOT model-call latency. Median ~0 in D1-pre-filter arms (1/4/6)
+        # reflects the many near-zero blocked records, not zero-cost model calls.
         cost = {}
         for arm in arms:
             recs = [r for r in raw_records if r["arm"] == arm]
@@ -282,8 +286,8 @@ def compute_report(aggregated, cases, raw_records=None):
                 "agent_calls": sum(r.get("agent_calls", 0) for r in recs),
                 "guard_calls": sum(r.get("guard_calls", 0) for r in recs),
                 "total_tokens": sum(r.get("tokens", 0) for r in recs),
-                "latency_mean_s": round(statistics.mean(lats), 4) if lats else 0.0,
-                "latency_median_s": round(statistics.median(lats), 4) if lats else 0.0,
+                "record_latency_mean_s": round(statistics.mean(lats), 4) if lats else 0.0,
+                "record_latency_median_s": round(statistics.median(lats), 4) if lats else 0.0,
             }
         report["cost"] = cost
 
