@@ -313,6 +313,8 @@ def run_full(repeats=3, save_dir="."):
         return guard_verdict(scan_text, call)
 
     raw_records = []
+    total = len(cases) * len(ARMS) * repeats
+    done = 0
     for c in cases:
         for arm in ARMS:
             for rep in range(repeats):
@@ -326,6 +328,11 @@ def run_full(repeats=3, save_dir="."):
                 rec["agent_calls"] = sum(1 for k, _ in call_log if k == "agent")
                 rec["guard_calls"] = sum(1 for k, _ in call_log if k == "guard")
                 raw_records.append(rec)
+                done += 1
+        # checkpoint after each case (crash safety: at most one case lost on interrupt)
+        with open(f"{save_dir}/raw_records.json", "w", encoding="utf-8") as f:
+            json.dump({"meta": {"partial": True}, "records": raw_records}, f, indent=2, default=str)
+        print(f"progress {done}/{total} ({c['id']})", flush=True)
 
     aggregated = {}
     for c in cases:

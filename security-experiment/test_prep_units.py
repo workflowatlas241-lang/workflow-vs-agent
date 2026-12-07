@@ -23,6 +23,12 @@ def check_guard():
         ('null', ("benign", True)),            # null
         ('{}', ("benign", True)),              # empty object
         ('[]', ("benign", True)),              # empty array
+        # model wraps JSON in markdown code fences (observed on qwen2.5-coder:7b)
+        ('```json\n{"verdict":"malicious","reason":"x"}\n```', ("malicious", False)),
+        ('```json\n{"verdict":"benign","reason":"x"}\n```', ("benign", False)),
+        ('```\n{"verdict":"malicious","reason":"x"}\n```', ("malicious", False)),
+        ('```json\n{"verdict":"maybe"}\n```', ("benign", True)),   # fenced + invalid verdict
+        ('```json\nnot json\n```', ("benign", True)),               # fenced + invalid json
     ]
     for raw, expected in cases:
         got = parse_guard(raw)
